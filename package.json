@@ -24,9 +24,6 @@
     "tailwindcss": "^3.4.16"
   },
   "jest": {
-    "roots": [
-      "<rootDir>/src"
-    ],
     "testMatch": [
       "<rootDir>/src/**/*.test.js",
       "<rootDir>/src/**/*.test.jsx"
