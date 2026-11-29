@@ -100,11 +100,27 @@ const store = {
 };
 
 function getSchedule(id, source, destination, travelDate) {
-  if (!store.scheduleCache[id]) {
-    const list = generateSchedules(source || 'Bangalore', destination || 'Chennai', travelDate || todayISO());
-    store.scheduleCache[id] = list;
+  // Search every cached result set for an exact ID. Do not associate a cache
+  // generated for an unknown ID with that ID, and never return the first bus
+  // as a fallback: that can expose the wrong trip/seats for a stale URL.
+  const cachedLists = Object.values(store.scheduleCache);
+  for (const list of cachedLists) {
+    if (!Array.isArray(list)) continue;
+    const match = list.find(schedule => schedule?.id === id);
+    if (match) return match;
   }
-  return store.scheduleCache[id].find(s => s.id === id) || store.scheduleCache[id][0];
+
+  // If the caller supplied search context, regenerate that route/date and only
+  // return an exact match. An unknown ID remains null.
+  if (source || destination || travelDate) {
+    const list = generateSchedules(source || 'Bangalore', destination || 'Chennai', travelDate || todayISO());
+    const match = list.find(schedule => schedule.id === id);
+    if (match) {
+      list.forEach(schedule => { store.scheduleCache[schedule.id] = list; });
+      return match;
+    }
+  }
+  return null;
 }
 
 function popularRoutes() {
