@@ -1,224 +1,50 @@
-# BusBooking - Full Stack Bus Booking Web Application
+# BusBooking Frontend Demo
 
-A complete, production-ready bus booking system with modern frontend and robust backend.
 
-## 🚀 Features
+A frontend-only bus booking experience intended to be fully usable before backend development begins.
 
-### User Features
-- **Search & Book**: Search buses by route, date, and filters
-- **Seat Selection**: Interactive seat map with real-time availability
-- **Passenger Details**: Multi-passenger booking with validation
-- **Secure Payment**: Multiple payment methods (Card, UPI, Net Banking, Wallet)
-- **Booking Management**: View, download, print, share, and cancel tickets
-- **User Dashboard**: Stats, upcoming trips, booking history
-- **Profile Management**: Update profile, change password, notification preferences
-- **Reviews & Ratings**: Rate and review buses after travel
-- **Responsive Design**: Works on mobile, tablet, and desktop
+## Run locally
 
-### Technical Features
-- **Modern Stack**: React 18 + Node.js/Express + SQLite
-- **Authentication**: JWT-based auth with secure password hashing
-- **RESTful API**: Well-structured endpoints with validation
-- **Database**: SQLite with proper relationships and indexes
-- **Real-time Updates**: Seat availability, booking confirmations
-- **Error Handling**: Comprehensive error handling and user feedback
-- **Accessibility**: Semantic HTML, ARIA labels, keyboard navigation
-
-## 📁 Project Structure
-
-```
-bus-booking/
-├── backend/
-│   ├── database/
-│   │   ├── init.js          # Database initialization & sample data
-│   │   └── bus_booking.db   # SQLite database (created on init)
-│   ├── middleware/
-│   │   └── auth.js          # JWT authentication middleware
-│   ├── routes/
-│   │   ├── auth.js          # Authentication endpoints
-│   │   ├── buses.js         # Bus management
-│   │   ├── routes.js        # Route management
-│   │   ├── schedules.js     # Schedule search & management
-│   │   ├── bookings.js      # Booking CRUD & payment
-│   │   ├── users.js         # User dashboard & profile
-│   │   └── reviews.js       # Reviews & ratings
-│   ├── server.js            # Express server entry point
-│   ├── package.json
-│   └── .env
-├── frontend/
-│   ├── public/
-│   │   └── index.html
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Header.js    # Navigation with search
-│   │   │   ├── Footer.js    # Site footer
-│   │   │   └── Layout.js    # Page layout wrapper
-│   │   ├── context/
-│   │   │   └── AuthContext.js  # Authentication state
-│   │   ├── pages/
-│   │   │   ├── Home.js              # Landing page with search
-│   │   │   ├── SearchResults.js     # Bus listing with filters
-│   │   │   ├── SeatSelection.js     # Interactive seat map
-│   │   │   ├── PassengerDetails.js  # Passenger form
-│   │   │   ├── Payment.js           # Payment methods
-│   │   │   ├── BookingConfirmation.js # Success page with ticket
-│   │   │   ├── auth/
-│   │   │   │   ├── Login.js
-│   │   │   │   └── Register.js
-│   │   │   └── user/
-│   │   │       ├── Dashboard.js
-│   │   │       ├── MyBookings.js
-│   │   │       ├── BookingDetail.js
-│   │   │       ├── Profile.js
-│   │   │       └── Reviews.js
-│   │   ├── services/
-│   │   │   └── api.js       # Axios instance with interceptors
-│   │   ├── styles/
-│   │   │   └── index.css    # Complete design system
-│   │   ├── App.js           # Routes & providers
-│   │   └── index.js         # Entry point
-│   └── package.json
-└── README.md
-```
-
-## 🛠️ Quick Start
-
-### Prerequisites
-- Node.js 18+
-- npm or yarn
-
-### Backend Setup
 ```bash
-cd backend
 npm install
-npm run init-db    # Initialize database with sample data
-npm run dev        # Start development server (port 3001)
+npm start
 ```
 
-### Frontend Setup
-```bash
-cd frontend
-npm install
-npm start          # Start React dev server (port 3000)
-```
+## Demo mode
 
-### Access the App
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:3001/api
-- API Health: http://localhost:3001/api/health
+- All requests are routed through `services/api.js` into `services/mockApi.js`. No backend URL, database, API key, or environment file is required.
+- Search, schedules, seats, passenger forms, simulated payment, ticket confirmation, booking management, profile, reviews, and account flows use local mock data.
+- User accounts, bookings, reviews, and recent schedule searches are stored in browser localStorage. Password reset tokens are demo-only and exist in memory during the reset flow.
+- Payment is simulated. No payment method is transmitted and no real payment is taken.
+- The demo account is `john@example.com`; any password is accepted until a password is set through the local reset/change-password flow.
+- New accounts have to use the password they registered with.
 
-## 🔐 Demo Accounts
-After running `npm run init-db`:
-- **john@example.com** / password123
-- **jane@example.com** / password123
-
-## 📡 API Endpoints
-
-### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Login
-- `GET /api/auth/me` - Get current user
-- `PUT /api/auth/profile` - Update profile
-- `PUT /api/auth/password` - Change password
-
-### Buses
-- `GET /api/buses` - List buses (with filters)
-- `GET /api/buses/types` - Get bus types
-- `GET /api/buses/:id` - Get bus details
-- `POST /api/buses` - Create bus (admin)
-- `PUT /api/buses/:id` - Update bus (admin)
-- `DELETE /api/buses/:id` - Delete bus (admin)
-
-### Routes
-- `GET /api/routes` - List routes
-- `GET /api/routes/cities` - Get all cities
-- `GET /api/routes/popular` - Popular routes
-- `GET /api/routes/:id` - Get route details
-
-### Schedules
-- `GET /api/schedules/search` - Search schedules (main booking search)
-- `GET /api/schedules/:id/seats` - Get seat layout
-- `GET /api/schedules` - List schedules (admin)
-- `POST /api/schedules` - Create schedule (admin)
-- `PUT /api/schedules/:id` - Update schedule (admin)
-- `DELETE /api/schedules/:id` - Delete schedule (admin)
-
-### Bookings
-- `POST /api/bookings` - Create booking
-- `GET /api/bookings` - List user bookings
-- `GET /api/bookings/:id` - Get booking details
-- `PUT /api/bookings/:id/cancel` - Cancel booking
-- `GET /api/bookings/:id/ticket` - Get ticket data
-
-### Users
-- `GET /api/users/dashboard` - Dashboard stats
-- `GET /api/users/reviews` - User reviews
-- `POST /api/users/reviews` - Add review
-- `PUT /api/users/reviews/:id` - Update review
-- `DELETE /api/users/reviews/:id` - Delete review
-
-### Reviews
-- `GET /api/reviews/bus/:busId` - Get bus reviews
-- `GET /api/reviews/bus/:busId/summary` - Rating summary
-
-## 🎨 Design System
-
-The frontend includes a complete design system with:
-- **Colors**: Primary, secondary, accent, success, error, warning palettes
-- **Typography**: Inter font family with consistent scale
-- **Spacing**: 4px base unit system
-- **Components**: Buttons, inputs, cards, modals, dropdowns, tables, badges, alerts
-- **Utilities**: Flexbox, grid, spacing, typography, colors, shadows, borders
-- **Dark Mode**: Automatic via `prefers-color-scheme`
-- **Responsive**: Mobile-first breakpoints
-
-## 🔧 Environment Variables
-
-### Backend (.env)
-```env
-PORT=3001
-JWT_SECRET=your-super-secret-key
-JWT_EXPIRES_IN=7d
-DB_PATH=./database/bus_booking.db
-NODE_ENV=development
-```
-
-## 📦 Production Build
+## Test
 
 ```bash
-# Backend
-cd backend
-npm install --production
-
-# Frontend
-cd frontend
-npm run build
-# Serve build/ folder with nginx, Apache, or any static server
-```
-
-## 🧪 Testing
-
-```bash
-# Backend
-cd backend
-npm test
-
-# Frontend
-cd frontend
 npm test
 ```
 
-## 📝 License
+The mock API integration tests cover account/password flows, schedule cache reloads, booking creation and cancellation, and booking-list filters.
 
-MIT License - feel free to use for learning or commercial projects.
 
-## 🤝 Contributing
+## Backend later
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+Page components continue to call the local axios-like API adapter. Once the backend is ready, the adapter can be replaced with a real client without reintroducing backend dependency into the UI development phase.
 
-## 📞 Support
+## GitHub Actions
 
-For issues or questions, please open a GitHub issue.
+Two workflows are included in `.github/workflows/`:
+
+- `ci.yml` runs on pushes and pull requests to `main`/`master`, installs dependencies, runs the mock API tests, and checks the production build.
+- `pages.yml` runs the tests, builds the site for the repository's GitHub Pages subpath, adds a `404.html` fallback for client-side routes, and deploys to GitHub Pages after pushes to `main`/`master` (or manually).
+
+### Enable GitHub Pages once
+
+1. Push this project to a GitHub repository on the `main` or `master` branch.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Push to the default branch or manually run **Deploy Booking Demo to GitHub Pages** from the Actions tab.
+5. Once the workflow completes, use the Pages deployment URL shown in the workflow summary.
+
+The Pages workflow builds with the repository-name base path and sets React Router's basename to match. The `404.html` fallback supports refreshing client-side routes. No backend or secrets are required.
