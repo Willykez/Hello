@@ -11,7 +11,8 @@ export function ticketText(b) {
     `🚌 BUS TICKET · ${b.booking_reference}`,
     `${b.source} → ${b.destination}`,
     `${fmtDate(b.travel_date)} · Departs ${b.departure_time}`,
-    `Bus: ${b.bus_name} (${b.bus_number})`,
+    `Bus: ${b.bus_name} (${b.bus_number}) · Gate ${b.gate || '-'}`,
+    `Boarding: ${b.pickup_point || '-'} → ${b.dropoff_point || '-'}`,
     `Seat(s): ${(b.seat_numbers || []).join(', ')}`,
     `Passenger: ${b.passenger_details?.[0]?.name || 'Passenger'}`,
     `Fare: ${tsh(b.total_amount)}`,
@@ -86,8 +87,10 @@ export default function Ticket({ booking: b, passengerIndex = 0 }) {
             <Field label="Passenger" className="col-span-2 sm:col-span-1">
               {passengers.length ? passengers.map((p) => p.name).filter(Boolean).join(', ') : 'Passenger'}
             </Field>
-            <Field label="Boarding">30 min before</Field>
+            <Field label="Gate">{b.gate || '—'}</Field>
             <Field label="Phone">{b.contact_phone || '—'}</Field>
+            <Field label="Boarding point" className="col-span-2 sm:col-span-1">{b.pickup_point || '—'}</Field>
+            <Field label="Drop-off point" className="col-span-2 sm:col-span-1">{b.dropoff_point || '—'}</Field>
           </div>
 
           <div className="flex items-center gap-4 mt-6 pt-5 border-t border-dashed border-gray-200">

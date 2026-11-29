@@ -120,6 +120,11 @@
   .chip { @apply px-3 py-1.5 rounded-full text-xs font-semibold border border-gray-200 bg-white text-gray-600 transition hover:border-primary; }
   .chip.active { @apply bg-primary text-white border-primary; }
 
+  .stepper { @apply bg-white border-b border-gray-100; }
+  .step-dot { @apply w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold bg-gray-100 text-gray-400 flex-none; }
+  .step-dot.now { @apply bg-primary text-white ring-4 ring-primary/15; }
+  .step-dot.done { @apply bg-primary text-white; }
+
   /* Ticket */
   .ticket { @apply bg-white rounded-3xl shadow-lift border border-gray-100 overflow-hidden max-w-xl mx-auto; }
   .ticket-head { @apply text-white px-5 sm:px-7 pt-5 pb-6; background-image: var(--gradient-primary); }

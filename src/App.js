@@ -19,6 +19,8 @@ import BookingDetail from './pages/user/BookingDetail';
 import Profile from './pages/user/Profile';
 import Reviews from './pages/user/Reviews';
 import NotFound from './pages/NotFound';
+import Routes_ from './pages/Routes';
+import Support from './pages/Support';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
@@ -70,6 +72,10 @@ function App() {
               <Route path="forgot-password" element={<ForgotPassword />} />
             </Route>
             
+            <Route path="routes" element={<Routes_ />} />
+            <Route path="support" element={<Support />} />
+            <Route path="contact" element={<Support />} />
+
             {/* Protected User Routes */}
             <Route element={<ProtectedRoute />}>
               <Route path="dashboard" element={<Dashboard />} />

@@ -1,11 +1,8 @@
 // Mock data + in-memory store used when the backend is unreachable.
 // Tanzania-focused demo data. Remove later when a real backend is connected.
 
-const cities = [
-  'Dar es Salaam', 'Dodoma', 'Arusha', 'Mwanza', 'Mbeya', 'Morogoro', 'Tanga',
-  'Moshi', 'Iringa', 'Songea', 'Kigoma', 'Tabora', 'Singida', 'Musoma',
-  'Bukoba', 'Mtwara', 'Lindi', 'Shinyanga', 'Kahama', 'Njombe', 'Sumbawanga', 'Babati',
-];
+const { CITY_NAMES, routeInfo, fareFor, fmtDuration } = require('./tzCities');
+const cities = CITY_NAMES;
 
 // seatsTotal follows common Tanzanian coach configurations.
 // Luxury / Semi-Luxury / Standard = 2x2 with a 5-seat back row, Executive = 2x1.
@@ -59,16 +56,34 @@ function makeSeatLayout(totalSeats, busType) {
   return { seats, seatsPerRow: perRow, totalRows: fullRows + 1, layout: perRow === 3 ? '2x1' : '2x2' };
 }
 
+const KNOWN_STOPS = {
+  'Dar es Salaam': ['Ubungo Bus Terminal', 'Mbezi Luis', 'Kimara Stop Over', 'Mwenge'],
+  Dodoma: ['Dodoma Bus Terminal', 'Nanenane Stand', 'Kikuyu'],
+  Arusha: ['Arusha Bus Terminal', 'Kijenge', 'Njiro'],
+  Mwanza: ['Buzuruga Bus Terminal', 'Nyegezi', 'Igoma'],
+  Mbeya: ['Mbeya Bus Terminal', 'Nane Nane', 'Uyole'],
+  Morogoro: ['Msamvu Bus Terminal', 'Morogoro Town Stand'],
+  Moshi: ['Moshi Bus Stand', 'Himo Junction'],
+  Songea: ['Songea Bus Terminal', 'Songea Town Stand'],
+};
+function stopsFor(city) { return KNOWN_STOPS[city] || [`${city} Main Bus Stand`, `${city} Town Centre`]; }
+function shiftTime(hhmm, deltaMin) {
+  const [h, m] = hhmm.split(':').map(Number);
+  const t = (((h * 60 + m + deltaMin) % 1440) + 1440) % 1440;
+  return `${pad(Math.floor(t / 60))}:${pad(t % 60)}`;
+}
+
 function generateSchedules(source, destination, travelDate) {
   const seed = seeded(`${source}-${destination}-${travelDate}`);
-  const count = 12 + (seed % 5); // 12-16 buses so pagination is testable in demo mode
+  const info = routeInfo(source, destination);
+  const count = 8 + (seed % 7); // 12-16 buses so pagination is testable in demo mode
   const schedules = [];
   for (let i = 0; i < count; i++) {
     const s = seeded(`${source}${destination}${travelDate}${i}`);
     const busType = busTypes[s % busTypes.length];
     const depHour = (s % 24);
     const depMin = (s % 4) * 15;
-    const durationMin = 180 + (s % 300);
+    const durationMin = Math.max(25, info.mins + (s % 5) * 10 - 10);
     const arrTotal = depHour * 60 + depMin + durationMin;
     const arrHour = Math.floor(arrTotal / 60) % 24;
     const arrMin = arrTotal % 60;
@@ -88,11 +103,15 @@ function generateSchedules(source, destination, travelDate) {
       travel_date: travelDate,
       departure_time: `${pad(depHour)}:${pad(depMin)}`,
       arrival_time: `${pad(arrHour)}:${pad(arrMin)}`,
-      estimated_duration: `${Math.floor(durationMin / 60)}h ${durationMin % 60}m`,
-      price: 12000 + (s % 38) * 1000,
+      estimated_duration: fmtDuration(durationMin),
+      distance_km: info.km,
+      price: fareFor(info.km, busType) + (s % 3) * 500,
       total_seats: totalSeats,
       available_seats: totalSeats - bookedCount,
       amenities: ['AC', 'USB Charging', 'Toilet', 'Water', 'Reclining Seats', 'WiFi'].slice(0, 2 + (s % 5)),
+      pickupPoints: stopsFor(source).map((name, k) => ({ id: `p${k}`, name, time: shiftTime(`${pad(depHour)}:${pad(depMin)}`, k === 0 ? 0 : -15 * k) })),
+      dropoffPoints: stopsFor(destination).map((name, k) => ({ id: `d${k}`, name, time: shiftTime(`${pad(arrHour)}:${pad(arrMin)}`, k * 15) })),
+      gate: `G${1 + (s % 6)}`,
       seatLayout: makeSeatLayout(totalSeats, busType),
       bookedSeats,
     });
@@ -137,14 +156,11 @@ function getSchedule(id, source, destination, travelDate) {
 }
 
 function popularRoutes() {
-  return [
-    { id: 1, source: 'Dar es Salaam', destination: 'Arusha', distance_km: 630, estimated_duration: '9h 00m', schedule_count: 14 },
-    { id: 2, source: 'Dar es Salaam', destination: 'Mwanza', distance_km: 1150, estimated_duration: '16h 00m', schedule_count: 9 },
-    { id: 3, source: 'Dar es Salaam', destination: 'Dodoma', distance_km: 450, estimated_duration: '6h 30m', schedule_count: 18 },
-    { id: 4, source: 'Dar es Salaam', destination: 'Mbeya', distance_km: 830, estimated_duration: '12h 00m', schedule_count: 8 },
-    { id: 5, source: 'Arusha', destination: 'Moshi', distance_km: 80, estimated_duration: '1h 30m', schedule_count: 20 },
-    { id: 6, source: 'Mwanza', destination: 'Bukoba', distance_km: 350, estimated_duration: '9h 00m', schedule_count: 5 },
-  ];
+  const pairs = [['Dar es Salaam', 'Arusha', 14], ['Dar es Salaam', 'Mwanza', 9], ['Dar es Salaam', 'Dodoma', 18], ['Dar es Salaam', 'Mbeya', 8], ['Arusha', 'Moshi', 20], ['Mwanza', 'Bukoba', 5]];
+  return pairs.map(([source, destination, schedule_count], i) => {
+    const r = routeInfo(source, destination);
+    return { id: i + 1, source, destination, distance_km: r.km, estimated_duration: r.duration, schedule_count, from_fare: r.minFare };
+  });
 }
 
 module.exports = {

@@ -4,12 +4,14 @@ import { BrowserRouter } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import App from './App';
 import { AuthProvider } from './context/AuthContext';
+import { I18nProvider } from './i18n';
 import './styles/index.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <I18nProvider>
       <AuthProvider>
         <App />
         <Toaster
@@ -30,6 +32,10 @@ root.render(
           }}
         />
       </AuthProvider>
+      </I18nProvider>
     </BrowserRouter>
   </React.StrictMode>
 );
+if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register(`${process.env.PUBLIC_URL}/sw.js`).catch(() => {}); });
+}

@@ -96,7 +96,7 @@ function SeatSelection() {
     );
   }
 
-  const { seats, seatsPerRow, totalRows } = seatLayout;
+  const { seats } = seatLayout;
   const totalPrice = schedule.price * selectedSeats.length;
   const sortedSelectedSeats = [...selectedSeats].sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
 

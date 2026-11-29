@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { CheckCircle, AlertCircle, Ticket as TicketIcon, Home as HomeIcon } from 'lucide-react';
 import api from '../services/api';
+import { useT } from '../i18n';
 import Ticket from '../components/Ticket';
 
 function BookingConfirmation() {
   const { bookingId } = useParams();
+  const { t } = useT();
   const [booking, setBooking] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -46,7 +48,7 @@ function BookingConfirmation() {
         <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-success-100 text-success flex items-center justify-center">
           <CheckCircle className="w-9 h-9" />
         </div>
-        <h1 className="text-2xl font-extrabold">Safari njema! Booking confirmed</h1>
+        <h1 className="text-2xl font-extrabold">{t('confirmed')}</h1>
         <p className="text-sm text-gray-500 mt-1">Your e-ticket is ready. Save it, share it or print it.</p>
       </div>
 

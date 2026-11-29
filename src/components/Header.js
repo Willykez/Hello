@@ -1,14 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Bus, User, LogOut, Ticket, Settings, Star, ChevronLeft, LayoutDashboard } from 'lucide-react';
+import { useT } from '../i18n';
+import { Bus, User, LifeBuoy, LogOut, Ticket, Settings, Star, ChevronLeft, LayoutDashboard } from 'lucide-react';
 
-const TITLES = { '/search': 'Choose a bus', '/bookings': 'My trips', '/profile': 'Account', '/reviews': 'My reviews', '/dashboard': 'Dashboard', '/login': 'Sign in', '/register': 'Create account', '/forgot-password': 'Reset password' };
 
 function Header() {
   const { user, logout, isAuthenticated } = useAuth();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { t, lang, setLang } = useT();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -20,12 +21,16 @@ function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   const isRoot = pathname === '/';
-  const title = TITLES[pathname] || (pathname.startsWith('/seats') ? 'Pick your seat' : pathname.startsWith('/passengers') ? 'Passenger details' : pathname.startsWith('/payment') ? 'Payment' : pathname.startsWith('/confirmation') ? 'Your ticket' : pathname.startsWith('/bookings/') ? 'Trip details' : '');
+  const titleKeys = { '/search': 'stTrips', '/bookings': 'myTrips', '/profile': 'account', '/reviews': 'reviews', '/dashboard': 'dashboard', '/login': 'signIn', '/routes': 'routes', '/support': 'support', '/contact': 'support' };
+  const flowKeys = [['/seats', 'stSeats'], ['/passengers', 'passengerDetails'], ['/payment', 'payment'], ['/confirmation', 'stTicket']];
+  const tk = titleKeys[pathname] || (flowKeys.find(([p]) => pathname.startsWith(p)) || [])[1];
+  const title = tk ? t(tk) : (pathname.startsWith('/bookings/') ? t('myTrips') : '');
 
   const links = [
-    { to: '/', label: 'Home', end: true },
-    { to: '/search', label: 'Find a bus' },
-    ...(isAuthenticated ? [{ to: '/bookings', label: 'My trips' }, { to: '/reviews', label: 'Reviews' }] : []),
+    { to: '/', label: t('home'), end: true },
+    { to: '/routes', label: t('routes') },
+    { to: '/support', label: t('support') },
+    ...(isAuthenticated ? [{ to: '/bookings', label: t('myTrips') }] : []),
   ];
 
   return (
@@ -48,7 +53,10 @@ function Header() {
           ))}
         </nav>
 
-        <div className="ml-auto" ref={ref}>
+        <div className="ml-auto flex items-center gap-1.5" ref={ref}>
+          <div className="flex rounded-full bg-gray-100 p-0.5 text-[11px] font-bold" role="group" aria-label={t('language')}>
+            {['en', 'sw'].map((l) => <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={`px-2.5 py-1 rounded-full uppercase transition ${lang === l ? 'bg-white text-primary shadow-soft' : 'text-gray-500'}`}>{l}</button>)}
+          </div>
           {isAuthenticated ? (
             <div className="dropdown">
               <button onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full p-1 pr-1 md:pr-3 hover:bg-gray-100" aria-expanded={open} aria-haspopup="true">
@@ -61,19 +69,20 @@ function Header() {
                     <p className="font-semibold truncate">{user?.full_name}</p>
                     <p className="text-xs text-gray-500 truncate">{user?.email}</p>
                   </div>
-                  <Link to="/dashboard" className="dropdown-item"><LayoutDashboard className="w-4 h-4" /> Dashboard</Link>
-                  <Link to="/bookings" className="dropdown-item"><Ticket className="w-4 h-4" /> My trips</Link>
-                  <Link to="/profile" className="dropdown-item"><Settings className="w-4 h-4" /> Account</Link>
-                  <Link to="/reviews" className="dropdown-item"><Star className="w-4 h-4" /> My reviews</Link>
+                  <Link to="/dashboard" className="dropdown-item"><LayoutDashboard className="w-4 h-4" /> {t('dashboard')}</Link>
+                  <Link to="/bookings" className="dropdown-item"><Ticket className="w-4 h-4" /> {t('myTrips')}</Link>
+                  <Link to="/profile" className="dropdown-item"><Settings className="w-4 h-4" /> {t('account')}</Link>
+                  <Link to="/reviews" className="dropdown-item"><Star className="w-4 h-4" /> {t('reviews')}</Link>
+                  <Link to="/support" className="dropdown-item"><LifeBuoy className="w-4 h-4" /> {t('support')}</Link>
                   <div className="dropdown-divider" />
-                  <button onClick={() => { logout(); navigate('/'); }} className="dropdown-item error"><LogOut className="w-4 h-4" /> Sign out</button>
+                  <button onClick={() => { logout(); navigate('/'); }} className="dropdown-item error"><LogOut className="w-4 h-4" /> {t('signOut')}</button>
                 </div>
               )}
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              <Link to="/login" className="btn btn-ghost btn-sm">Sign in</Link>
-              <Link to="/register" className="btn btn-primary btn-sm hidden sm:inline-flex"><User className="w-4 h-4" /> Join</Link>
+              <Link to="/login" className="btn btn-ghost btn-sm">{t('signIn')}</Link>
+              <Link to="/register" className="btn btn-primary btn-sm hidden sm:inline-flex"><User className="w-4 h-4" /> {t('join')}</Link>
             </div>
           )}
         </div>
