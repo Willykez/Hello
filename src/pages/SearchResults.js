@@ -180,7 +180,7 @@ function SearchResults() {
         <div className="grid lg:grid-cols-4 gap-6">
           {/* Filters Panel */}
           <aside className={`lg:col-span-1 ${showFilters ? 'block' : 'hidden lg:block'}`}>
-            <div className="card sticky top-24">
+            <div className="card sticky top-20">
               <div className="card-header flex items-center justify-between">
                 <h3 className="font-semibold">Filters</h3>
                 {hasActiveFilters && (
@@ -228,8 +228,8 @@ function SearchResults() {
                     />
                   </div>
                   <div className="flex justify-between text-sm text-gray-600 mt-1">
-                    <span>₹{filters.priceRange[0]}</span>
-                    <span>₹{filters.priceRange[1]}</span>
+                    <span>TSh {filters.priceRange[0]}</span>
+                    <span>TSh {filters.priceRange[1]}</span>
                   </div>
                 </div>
 
@@ -455,10 +455,10 @@ function BusCard({ schedule, passengers, formatTime, calculateDuration, getAmeni
         {/* Price & Action */}
         <div className="flex flex-col items-center md:items-end gap-3 w-full md:w-auto">
           <div className="text-right">
-            <p className="text-2xl font-bold text-gradient">₹{schedule.price.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-gradient">TSh {schedule.price.toLocaleString()}</p>
             <p className="text-xs text-gray-500">per seat</p>
             {passengers > 1 && (
-              <p className="text-sm text-gray-600 mt-1">Total: <span className="font-semibold">₹{totalPrice.toLocaleString()}</span></p>
+              <p className="text-sm text-gray-600 mt-1">Total: <span className="font-semibold">TSh {totalPrice.toLocaleString()}</span></p>
             )}
           </div>
           <button

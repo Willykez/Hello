@@ -36,7 +36,7 @@ function NotFound() {
         <div className="mt-12 pt-8 border-t border-gray-200">
           <p className="text-gray-500 text-sm mb-4">Popular destinations:</p>
           <div className="flex flex-wrap justify-center gap-2">
-            {['Bangalore → Chennai', 'Mumbai → Pune', 'Delhi → Jaipur', 'Hyderabad → Vijayawada', 'Kolkata → Bhubaneswar'].map((route, i) => (
+            {['Dar es Salaam → Arusha', 'Dar es Salaam → Mwanza', 'Dar es Salaam → Dodoma', 'Arusha → Moshi'].map((route, i) => (
               <Link key={i} to={`/search?source=${route.split(' → ')[0]}&destination=${route.split(' → ')[1]}&travelDate=${new Date().toISOString().split('T')[0]}`} className="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded-full hover:bg-primary-100 hover:text-primary transition-fast">
                 {route}
               </Link>

@@ -1,15 +1,18 @@
 // Mock data + in-memory store used when the backend is unreachable.
-// This lets the entire front-end run standalone (no backend required).
+// Tanzania-focused demo data. Remove later when a real backend is connected.
 
 const cities = [
-  'Bangalore', 'Chennai', 'Hyderabad', 'Mumbai', 'Pune', 'Delhi', 'Jaipur',
-  'Kolkata', 'Bhubaneswar', 'Ahmedabad', 'Surat', 'Coimbatore', 'Vijayawada',
-  'Kochi', 'Mysore', 'Goa', 'Nagpur', 'Indore', 'Lucknow', 'Bhopal',
+  'Dar es Salaam', 'Dodoma', 'Arusha', 'Mwanza', 'Mbeya', 'Morogoro', 'Tanga',
+  'Moshi', 'Iringa', 'Songea', 'Kigoma', 'Tabora', 'Singida', 'Musoma',
+  'Bukoba', 'Mtwara', 'Lindi', 'Shinyanga', 'Kahama', 'Njombe', 'Sumbawanga', 'Babati',
 ];
 
-const busTypes = ['AC Sleeper', 'AC Seater', 'Non-AC Sleeper', 'AC Semi-Sleeper'];
+// seatsTotal follows common Tanzanian coach configurations.
+// Luxury / Semi-Luxury / Standard = 2x2 with a 5-seat back row, Executive = 2x1.
+const busTypes = ['Luxury', 'Semi-Luxury', 'Standard', 'Executive'];
+const SEAT_TOTALS = { Luxury: 49, 'Semi-Luxury': 57, Standard: 65, Executive: 34 };
 
-const operators = ['Orange Travels', 'GreenLine', 'BlueBird', 'SkyLine', 'Royal Cruiser'];
+const operators = ['Simba Express', 'Twiga Coach', 'Kilimanjaro Line', 'Serengeti Coach', 'Pwani Express'];
 
 function pad(n) {
   return String(n).padStart(2, '0');
@@ -34,16 +37,26 @@ function seeded(str) {
   return Math.abs(h);
 }
 
-function makeSeatLayout(totalSeats) {
+// Tanzanian coach layout: driver on the right front, passenger door on the left.
+// 2x2 coaches: seats 1-2 | aisle | 3-4, and a 5-seat back row.
+// Executive coaches: 2x1 with a 4-seat back row.
+function makeSeatLayout(totalSeats, busType) {
+  const perRow = busType === 'Executive' ? 3 : 4;
+  const backRow = perRow + 1;
   const seats = [];
+  const fullRows = Math.floor((totalSeats - backRow) / perRow);
   let num = 1;
-  for (let row = 1; num <= totalSeats; row++) {
-    for (let pos = 1; pos <= 4 && num <= totalSeats; pos++) {
-      seats.push({ number: String(num), row, position: pos, type: 'lower' });
+  for (let row = 1; row <= fullRows; row++) {
+    for (let pos = 1; pos <= perRow; pos++) {
+      seats.push({ number: String(num), row, position: pos, type: 'standard', window: pos === 1 || pos === perRow });
       num++;
     }
   }
-  return { seats, seatsPerRow: 4, totalRows: Math.ceil(totalSeats / 4) };
+  for (let pos = 1; num <= totalSeats; pos++) {
+    seats.push({ number: String(num), row: fullRows + 1, position: pos, type: 'back', window: pos === 1 || pos === backRow });
+    num++;
+  }
+  return { seats, seatsPerRow: perRow, totalRows: fullRows + 1, layout: perRow === 3 ? '2x1' : '2x2' };
 }
 
 function generateSchedules(source, destination, travelDate) {
@@ -59,16 +72,16 @@ function generateSchedules(source, destination, travelDate) {
     const arrTotal = depHour * 60 + depMin + durationMin;
     const arrHour = Math.floor(arrTotal / 60) % 24;
     const arrMin = arrTotal % 60;
-    const totalSeats = 24 + (s % 20);
-    const bookedCount = s % (totalSeats - 4);
+    const totalSeats = SEAT_TOTALS[busType];
+    const bookedCount = Math.min(totalSeats - 4, s % Math.floor(totalSeats * 0.7));
     const bookedSeats = [];
-    for (let b = 1; b <= bookedCount; b++) bookedSeats.push(String(b));
+    for (let b = 0; bookedSeats.length < bookedCount; b++) { const n = String(1 + ((s * (b + 3) + b * 7) % totalSeats)); if (!bookedSeats.includes(n)) bookedSeats.push(n); }
     schedules.push({
       id: `SCH-${seed}-${i}`,
       bus_id: `BUS-${s % 50}`,
       bus_name: `${operators[s % operators.length]} ${busType}`,
       bus_type: busType,
-      bus_number: `KA${10 + (s % 89)} AB ${1000 + (s % 8999)}`,
+      bus_number: `T${100 + (s % 899)} ${['DKB','DHE','DGL','DFS'][s % 4]}`,
       operator_id: operators[s % operators.length],
       source,
       destination,
@@ -76,11 +89,11 @@ function generateSchedules(source, destination, travelDate) {
       departure_time: `${pad(depHour)}:${pad(depMin)}`,
       arrival_time: `${pad(arrHour)}:${pad(arrMin)}`,
       estimated_duration: `${Math.floor(durationMin / 60)}h ${durationMin % 60}m`,
-      price: 499 + (s % 1500),
+      price: 12000 + (s % 38) * 1000,
       total_seats: totalSeats,
       available_seats: totalSeats - bookedCount,
-      amenities: ['WiFi', 'Charging Port', 'Blanket', 'Water Bottle', 'Reading Light'].slice(0, 2 + (s % 4)),
-      seatLayout: makeSeatLayout(totalSeats),
+      amenities: ['AC', 'USB Charging', 'Toilet', 'Water', 'Reclining Seats', 'WiFi'].slice(0, 2 + (s % 5)),
+      seatLayout: makeSeatLayout(totalSeats, busType),
       bookedSeats,
     });
   }
@@ -89,8 +102,8 @@ function generateSchedules(source, destination, travelDate) {
 
 const store = {
   users: [
-    { id: 1, full_name: 'John Doe', email: 'john@example.com', phone: '+91 98765 43210', created_at: '2024-01-01' },
-    { id: 2, full_name: 'Jane Smith', email: 'jane@example.com', phone: '+91 91234 56780', created_at: '2024-02-01' },
+    { id: 1, full_name: 'John Doe', email: 'john@example.com', phone: '+255 712 345 678', created_at: '2024-01-01' },
+    { id: 2, full_name: 'Jane Smith', email: 'jane@example.com', phone: '+255 754 123 456', created_at: '2024-02-01' },
   ],
   bookings: [],
   reviews: [],
@@ -113,7 +126,7 @@ function getSchedule(id, source, destination, travelDate) {
   // If the caller supplied search context, regenerate that route/date and only
   // return an exact match. An unknown ID remains null.
   if (source || destination || travelDate) {
-    const list = generateSchedules(source || 'Bangalore', destination || 'Chennai', travelDate || todayISO());
+    const list = generateSchedules(source || 'Dar es Salaam', destination || 'Arusha', travelDate || todayISO());
     const match = list.find(schedule => schedule.id === id);
     if (match) {
       list.forEach(schedule => { store.scheduleCache[schedule.id] = list; });
@@ -125,12 +138,12 @@ function getSchedule(id, source, destination, travelDate) {
 
 function popularRoutes() {
   return [
-    { id: 1, source: 'Bangalore', destination: 'Chennai', distance_km: 350, estimated_duration: '6h 30m', schedule_count: 12 },
-    { id: 2, source: 'Mumbai', destination: 'Pune', distance_km: 150, estimated_duration: '3h 15m', schedule_count: 18 },
-    { id: 3, source: 'Delhi', destination: 'Jaipur', distance_km: 280, estimated_duration: '5h 00m', schedule_count: 9 },
-    { id: 4, source: 'Hyderabad', destination: 'Vijayawada', distance_km: 275, estimated_duration: '5h 30m', schedule_count: 8 },
-    { id: 5, source: 'Kolkata', destination: 'Bhubaneswar', distance_km: 440, estimated_duration: '8h 00m', schedule_count: 7 },
-    { id: 6, source: 'Chennai', destination: 'Bangalore', distance_km: 350, estimated_duration: '6h 30m', schedule_count: 11 },
+    { id: 1, source: 'Dar es Salaam', destination: 'Arusha', distance_km: 630, estimated_duration: '9h 00m', schedule_count: 14 },
+    { id: 2, source: 'Dar es Salaam', destination: 'Mwanza', distance_km: 1150, estimated_duration: '16h 00m', schedule_count: 9 },
+    { id: 3, source: 'Dar es Salaam', destination: 'Dodoma', distance_km: 450, estimated_duration: '6h 30m', schedule_count: 18 },
+    { id: 4, source: 'Dar es Salaam', destination: 'Mbeya', distance_km: 830, estimated_duration: '12h 00m', schedule_count: 8 },
+    { id: 5, source: 'Arusha', destination: 'Moshi', distance_km: 80, estimated_duration: '1h 30m', schedule_count: 20 },
+    { id: 6, source: 'Mwanza', destination: 'Bukoba', distance_km: 350, estimated_duration: '9h 00m', schedule_count: 5 },
   ];
 }
 

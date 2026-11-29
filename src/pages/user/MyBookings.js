@@ -200,7 +200,7 @@ function MyBookings() {
                       {/* Price & Actions */}
                       <div className="flex flex-col md:items-end gap-2 md:w-auto">
                         <div className="text-right">
-                          <p className="text-xl font-bold text-primary">₹{booking.total_amount.toLocaleString()}</p>
+                          <p className="text-xl font-bold text-primary">TSh {booking.total_amount.toLocaleString()}</p>
                           <p className="text-xs text-gray-500">Total Paid</p>
                         </div>
                         <div className="flex gap-2">

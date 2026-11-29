@@ -119,7 +119,7 @@ function Profile() {
         <div className="grid lg:grid-cols-4 gap-8">
           {/* Sidebar */}
           <aside className="lg:col-span-1">
-            <div className="card sticky top-24">
+            <div className="card sticky top-20">
               <div className="card-body text-center py-8">
                 <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-primary-100 flex items-center justify-center">
                   <User className="w-12 h-12 text-primary" />
@@ -211,7 +211,7 @@ function Profile() {
                             value={profileForm.phone}
                             onChange={(e) => setProfileForm(prev => ({ ...prev, phone: e.target.value }))}
                             className="form-input pl-10"
-                            placeholder="+91 98765 43210"
+                            placeholder="+255 712 345 678"
                           />
                         </div>
                       </div>

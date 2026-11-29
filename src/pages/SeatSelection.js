@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Bus, MapPin, Clock, Calendar, Users, Shield, CheckCircle, X, Info, AlertCircle } from 'lucide-react';
+import BusSeatMap from '../components/BusSeatMap';
 import api from '../services/api';
 import { format } from 'date-fns';
 
@@ -111,7 +112,7 @@ function SeatSelection() {
   return (
     <div className="flex-1 bg-gray-50">
       {/* Header */}
-      <section className="bg-white border-b border-gray-200 sticky top-16 z-40">
+      <section className="bg-white border-b border-gray-200 sticky top-14 z-30">
         <div className="container mx-auto px-4 py-4">
           <Link to={`/search?${searchParams.toString()}`} className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 inline-flex">
             <ArrowLeft className="w-5 h-5" />
@@ -138,7 +139,7 @@ function SeatSelection() {
                   <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {formatTime(schedule.departure_time)} - {formatTime(schedule.arrival_time)}</span>
                   <span className="flex items-center gap-1"><Calendar className="w-4 h-4" /> {format(new Date(schedule.travel_date), 'MMM d, yyyy')}</span>
                 </div>
-                <div className="text-2xl font-bold text-gradient">₹{schedule.price.toLocaleString()} <span className="text-sm font-normal text-gray-500">/ seat</span></div>
+                <div className="text-2xl font-bold text-gradient">TSh {schedule.price.toLocaleString()} <span className="text-sm font-normal text-gray-500">/ seat</span></div>
               </div>
             </div>
           </div>
@@ -166,62 +167,13 @@ function SeatSelection() {
                 </div>
               </div>
               <div className="card-body">
-                {/* Bus Layout Visualization */}
-                <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-lg bg-primary-100 flex items-center justify-center">
-                      <Bus className="w-6 h-6 text-primary" />
-                    </div>
-                    <div className="text-center">
-                      <p className="font-medium text-gray-900">{schedule.bus_name}</p>
-                      <p className="text-sm text-gray-600">{schedule.bus_type} • {schedule.total_seats} Seats</p>
-                    </div>
-                    <div className="w-12 h-12 rounded-lg bg-gray-200 flex items-center justify-center">
-                      <Shield className="w-6 h-6 text-gray-400" />
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-4 gap-2 text-center text-xs text-gray-600">
-                    <span>Front</span>
-                    <span>Door</span>
-                    <span>Aisle</span>
-                    <span>Rear</span>
-                  </div>
-                </div>
-
-                {/* Seat Grid */}
-                <div className="seat-map">
-                  {sortedRows.map(rowNum => {
-                    const rowSeats = rows[rowNum].sort((a, b) => a.position - b.position);
-                    return (
-                      <div key={rowNum} className="seat-row justify-center gap-1 mb-1">
-                        {rowSeats.map(seat => {
-                          const isBooked = bookedSeats.includes(seat.number);
-                          const isSelected = selectedSeats.includes(seat.number);
-                          const isLadies = seat.type === 'lower' && (parseInt(seat.number) % 2 === 1);
-
-                          let seatClass = 'seat ';
-                          if (isBooked) seatClass += 'booked';
-                          else if (isSelected) seatClass += 'selected';
-                          else if (isLadies) seatClass += 'ladies';
-                          else seatClass += 'available';
-
-                          return (
-                            <button
-                              key={seat.number}
-                              onClick={() => !isBooked && handleSeatClick(seat.number)}
-                              disabled={isBooked}
-                              className={seatClass}
-                              title={isBooked ? 'Booked' : isSelected ? 'Selected' : isLadies ? 'Ladies Seat' : `Seat ${seat.number}`}
-                              aria-label={isBooked ? `Seat ${seat.number}, booked` : isSelected ? `Seat ${seat.number}, selected` : `Seat ${seat.number}, available`}
-                            >
-                              {seat.number}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    );
-                  })}
-                </div>
+                <BusSeatMap
+                  seats={seats}
+                  layout={seatLayout?.layout || '2x2'}
+                  bookedSeats={bookedSeats}
+                  selectedSeats={selectedSeats}
+                  onToggle={handleSeatClick}
+                />
 
                 {/* Legend */}
                 {showLegend && (
@@ -231,7 +183,6 @@ function SeatSelection() {
                       <span className="seat-legend-item"><span className="seat-legend-box border-gray-200 bg-gray-100"></span> Available</span>
                       <span className="seat-legend-item"><span className="seat-legend-box border-primary bg-primary"></span> Selected</span>
                       <span className="seat-legend-item"><span className="seat-legend-box border-gray-300 bg-gray-300"></span> Booked</span>
-                      <span className="seat-legend-item"><span className="seat-legend-box border-pink-300 bg-pink-100"></span> Ladies Seat</span>
                     </div>
                   </div>
                 )}
@@ -241,7 +192,7 @@ function SeatSelection() {
 
           {/* Summary Panel */}
           <div className="lg:col-span-1">
-            <div className="card sticky top-24">
+            <div className="card sticky top-20">
               <div className="card-header">
                 <h2 className="font-semibold">Booking Summary</h2>
               </div>
@@ -249,21 +200,21 @@ function SeatSelection() {
                 <div className="space-y-3">
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">Fare × {passengers} seat{passengers > 1 ? 's' : ''}</span>
-                    <span className="font-medium">₹{(schedule.price * passengers).toLocaleString()}</span>
+                    <span className="font-medium">TSh {(schedule.price * passengers).toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">Taxes & Fees</span>
-                    <span className="font-medium">₹{Math.round(schedule.price * passengers * 0.05).toLocaleString()}</span>
+                    <span className="font-medium">TSh {Math.round(schedule.price * passengers * 0.05).toLocaleString()}</span>
                   </div>
                   {selectedSeats.length > 0 && (
                     <div className="flex justify-between text-sm text-success">
                       <span>Discount</span>
-                      <span>-₹{Math.round(schedule.price * selectedSeats.length * 0.1).toLocaleString()}</span>
+                      <span>-TSh {Math.round(schedule.price * selectedSeats.length * 0.1).toLocaleString()}</span>
                     </div>
                   )}
                   <div className="border-t border-gray-100 pt-3 flex justify-between text-lg font-bold">
                     <span>Total</span>
-                    <span className="text-gradient">₹{totalPrice > 0 ? (totalPrice + Math.round(totalPrice * 0.05) - Math.round(totalPrice * 0.1)).toLocaleString() : '0'}</span>
+                    <span className="text-gradient">TSh {totalPrice > 0 ? (totalPrice + Math.round(totalPrice * 0.05) - Math.round(totalPrice * 0.1)).toLocaleString() : '0'}</span>
                   </div>
                 </div>
 
@@ -295,7 +246,7 @@ function SeatSelection() {
                   disabled={selectedSeats.length !== passengers}
                   className="btn btn-primary btn-lg w-full"
                 >
-                  {selectedSeats.length === passengers ? `Proceed to Payment (₹${(totalPrice + Math.round(totalPrice * 0.05) - Math.round(totalPrice * 0.1)).toLocaleString()})` : `Select ${passengers} Seat${passengers > 1 ? 's' : ''}`}
+                  {selectedSeats.length === passengers ? `Proceed to Payment (TSh ${(totalPrice + Math.round(totalPrice * 0.05) - Math.round(totalPrice * 0.1)).toLocaleString()})` : `Select ${passengers} Seat${passengers > 1 ? 's' : ''}`}
                 </button>
 
                 <div className="flex items-center gap-2 text-sm text-gray-500">

@@ -73,7 +73,7 @@ function BookingDetail() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `BusBooking-Ticket-${booking.booking_reference}.txt`;
+    a.download = `SafariTiketi-Ticket-${booking.booking_reference}.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -84,7 +84,7 @@ function BookingDetail() {
 
   const handleShare = async () => {
     const shareData = {
-      title: 'BusBooking Ticket',
+      title: 'SafariTiketi Ticket',
       text: `My bus ticket: ${booking?.booking_reference} - ${booking?.source} to ${booking?.destination}`,
       url: window.location.href,
     };
@@ -133,7 +133,7 @@ Seats: ${ticket.seats.join(', ')}
 
 FARE DETAILS
 ------------
-Total Amount: ₹${ticket.totalAmount.toLocaleString()}
+Total Amount: TSh ${ticket.totalAmount.toLocaleString()}
 Payment Status: COMPLETED
 
 IMPORTANT INFORMATION
@@ -146,7 +146,7 @@ IMPORTANT INFORMATION
 
 QR Code: ${ticket.qrCode}
 
-Thank you for choosing BusBooking!
+Thank you for choosing SafariTiketi!
 Safe travels! 🚌
     `.trim();
   };
@@ -316,19 +316,19 @@ Safe travels! 🚌
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Base Fare × {booking.seat_numbers.length}</span>
-                      <span className="font-medium">₹{(booking.price * booking.seat_numbers.length).toLocaleString()}</span>
+                      <span className="font-medium">TSh {(booking.price * booking.seat_numbers.length).toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Taxes & Fees</span>
-                      <span className="font-medium">₹{Math.round(booking.price * booking.seat_numbers.length * 0.05).toLocaleString()}</span>
+                      <span className="font-medium">TSh {Math.round(booking.price * booking.seat_numbers.length * 0.05).toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between text-sm text-success">
                       <span>Discount</span>
-                      <span>-₹{Math.round(booking.price * booking.seat_numbers.length * 0.1).toLocaleString()}</span>
+                      <span>-TSh {Math.round(booking.price * booking.seat_numbers.length * 0.1).toLocaleString()}</span>
                     </div>
                     <div className="border-t border-gray-100 pt-2 flex justify-between text-lg font-bold">
                       <span>Total Paid</span>
-                      <span className="text-primary">₹{booking.total_amount.toLocaleString()}</span>
+                      <span className="text-primary">TSh {booking.total_amount.toLocaleString()}</span>
                     </div>
                   </div>
                 </div>
@@ -416,7 +416,7 @@ Safe travels! 🚌
                   <User className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                   <div className="text-sm text-primary-dark">
                     <p className="font-medium">ID Proof Required</p>
-                    <p>Carry a valid government ID (Aadhaar, PAN, Driving License).</p>
+                    <p>Carry a valid government ID (NIDA, Passport, Driving Licence).</p>
                   </div>
                 </div>
                 {canCancel && (
@@ -505,7 +505,7 @@ Safe travels! 🚌
                     Travel: <strong>{format(travelDate, 'MMM d, yyyy')}</strong> at <strong>{formatTime(booking.departure_time)}</strong>
                   </p>
                   <p className="text-sm text-success-dark mt-2">
-                    <strong>Full refund of ₹{booking.total_amount.toLocaleString()}</strong> will be processed to your original payment method.
+                    <strong>Full refund of TSh {booking.total_amount.toLocaleString()}</strong> will be processed to your original payment method.
                   </p>
                 </div>
               </div>

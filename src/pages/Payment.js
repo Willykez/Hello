@@ -34,15 +34,14 @@ function Payment() {
 
   const paymentMethods = [
     { id: 'card', name: 'Credit/Debit Card', icon: CreditCard, desc: 'Visa, Mastercard, RuPay, Amex' },
-    { id: 'upi', name: 'UPI', icon: Smartphone, desc: 'PhonePe, Google Pay, Paytm, BHIM' },
-    { id: 'netbanking', name: 'Net Banking', icon: Landmark, desc: '50+ Banks Supported' },
-    { id: 'wallet', name: 'Wallet', icon: Smartphone, desc: 'Paytm, Amazon Pay, Mobikwik' },
+    { id: 'upi', name: 'Mobile Money', icon: Smartphone, desc: 'M-Pesa, Mixx by Yas, Airtel Money, HaloPesa' },
+    { id: 'netbanking', name: 'Bank Transfer', icon: Landmark, desc: 'CRDB, NMB, NBC, Stanbic' },
+    { id: 'wallet', name: 'Wallet', icon: Smartphone, desc: 'T-Pesa, Selcom Pay' },
   ];
 
   const banks = [
-    'State Bank of India', 'HDFC Bank', 'ICICI Bank', 'Axis Bank', 'Kotak Mahindra Bank',
-    'Punjab National Bank', 'Bank of Baroda', 'Canara Bank', 'Union Bank of India', 'IndusInd Bank',
-    'Yes Bank', 'IDFC First Bank', 'Federal Bank', 'RBL Bank', 'Other'
+    'CRDB Bank', 'NMB Bank', 'NBC Bank', 'Stanbic Bank', 'Equity Bank', 'Exim Bank', 'DTB Tanzania', 'Azania Bank', 'Akiba Commercial Bank', 'TCB Bank',
+    'Other'
   ];
 
   useEffect(() => {
@@ -98,7 +97,7 @@ function Payment() {
   };
 
   const validateUPI = () => {
-    if (!upiId.includes('@')) return 'Enter valid UPI ID (e.g., name@bank)';
+    if (upiId.replace(/\D/g, '').length < 9) return 'Enter a valid mobile money number (e.g., 0712 345 678)';
     return null;
   };
 
@@ -177,7 +176,7 @@ function Payment() {
   return (
     <div className="flex-1 bg-gray-50">
       {/* Progress Indicator */}
-      <div className="bg-white border-b border-gray-200 sticky top-16 z-40">
+      <div className="bg-white border-b border-gray-200 sticky top-14 z-30">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <button type="button" onClick={() => navigate(-1)} className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
@@ -320,18 +319,18 @@ function Payment() {
                 {selectedMethod === 'upi' && (
                   <div className="space-y-4">
                     <div>
-                      <label className="form-label">UPI ID <span className="text-error">*</span></label>
+                      <label className="form-label">Mobile money number <span className="text-error">*</span></label>
                       <input
                         type="text"
                         value={upiId}
                         onChange={(e) => setUpiId(e.target.value)}
                         className="form-input"
-                        placeholder="yourname@bank"
+                        placeholder="0712 345 678" inputMode="tel"
                         autoComplete="off"
                       />
                     </div>
                     <div className="bg-gray-50 rounded-lg p-4">
-                      <p className="text-sm text-gray-600 mb-2">Or pay using any UPI app:</p>
+                      <p className="text-sm text-gray-600 mb-2">Works with all major mobile networks:</p>
                       <div className="flex flex-wrap gap-3">
                         {['PhonePe', 'Google Pay', 'Paytm', 'BHIM', 'Amazon Pay'].map(app => (
                           <button key={app} type="button" className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition-fast">
@@ -340,7 +339,7 @@ function Payment() {
                         ))}
                       </div>
                     </div>
-                    <p className="text-sm text-gray-500">You will receive a payment request on your UPI app.</p>
+                    <p className="text-sm text-gray-500">You will get a USSD prompt on your phone to enter your PIN and approve.</p>
                   </div>
                 )}
 
@@ -404,7 +403,7 @@ function Payment() {
                       Processing Payment...
                     </>
                   ) : (
-                    `Pay ₹${finalPrice.toLocaleString()}`
+                    `Pay TSh ${finalPrice.toLocaleString()}`
                   )}
                 </button>
               </div>
@@ -413,7 +412,7 @@ function Payment() {
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <div className="card sticky top-24">
+            <div className="card sticky top-20">
               <div className="card-header">
                 <h2 className="font-semibold">Order Summary</h2>
               </div>
@@ -438,19 +437,19 @@ function Payment() {
                 <div className="space-y-3 border-t border-gray-100 pt-4">
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">Base Fare × {passengersCount}</span>
-                    <span className="font-medium">₹{totalPrice.toLocaleString()}</span>
+                    <span className="font-medium">TSh {totalPrice.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">Taxes & Fees (5%)</span>
-                    <span className="font-medium">₹{taxes.toLocaleString()}</span>
+                    <span className="font-medium">TSh {taxes.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between text-sm text-success">
                     <span>Promotional Discount (10%)</span>
-                    <span>-₹{discount.toLocaleString()}</span>
+                    <span>-TSh {discount.toLocaleString()}</span>
                   </div>
                   <div className="border-t border-gray-100 pt-3 flex justify-between text-lg font-bold">
                     <span>Total Payable</span>
-                    <span className="text-primary">₹{finalPrice.toLocaleString()}</span>
+                    <span className="text-primary">TSh {finalPrice.toLocaleString()}</span>
                   </div>
                 </div>
 

@@ -130,14 +130,14 @@ export async function mockRequest(method, path, body = {}) {
 
   if (seg[0] === 'buses') {
     if (seg[1] === 'types') return ok({ types: busTypes });
-    const list = generateSchedules(q.source || 'Bangalore', q.destination || 'Chennai', q.travel_date || todayISO()); cacheSchedules(list);
+    const list = generateSchedules(q.source || 'Dar es Salaam', q.destination || 'Arusha', q.travel_date || todayISO()); cacheSchedules(list);
     return ok({ buses: list.map(b => ({ id: b.bus_id, bus_name: b.bus_name, bus_type: b.bus_type, bus_number: b.bus_number })) });
   }
   if (seg[0] === 'routes') return ok({ routes: popularRoutes() });
 
   if (seg[0] === 'schedules') {
     if (seg[1] === 'search') {
-      const source = q.source || 'Bangalore'; const destination = q.destination || 'Chennai'; const date = q.travel_date || todayISO();
+      const source = q.source || 'Dar es Salaam'; const destination = q.destination || 'Arusha'; const date = q.travel_date || todayISO();
       let list = generateSchedules(source, destination, date); cacheSchedules(list);
       if (q.bus_type) { const types = String(q.bus_type).split(','); list = list.filter(s => types.includes(s.bus_type)); }
       if (q.min_price !== undefined && q.min_price !== '') list = list.filter(s => s.price >= Number(q.min_price));
@@ -177,7 +177,7 @@ export async function mockRequest(method, path, body = {}) {
     if (seg[1] === 'reviews') {
       if (seg[2] && method === 'delete') { store.reviews = store.reviews.filter(r => String(r.id) !== seg[2]); persist(); return ok({ message: 'Review removed' }); }
       if (seg[2] && method === 'put') { const r = store.reviews.find(x => String(x.id) === seg[2]); if (r) Object.assign(r, q); persist(); return ok({ review: r }); }
-      if (method === 'post') { const scheduleList = generateSchedules('Bangalore','Chennai',todayISO()); const bus = scheduleList.find(s => s.bus_id === q.bus_id) || scheduleList[0]; const review = { id: store.nextReviewId++, bus_id: q.bus_id || bus.bus_id, bus_name: bus.bus_name, bus_type: bus.bus_type, rating: Number(q.rating) || 5, comment: q.comment || '', created_at: new Date().toISOString() }; store.reviews.unshift(review); persist(); return ok({ review }); }
+      if (method === 'post') { const scheduleList = generateSchedules('Dar es Salaam','Arusha',todayISO()); const bus = scheduleList.find(s => s.bus_id === q.bus_id) || scheduleList[0]; const review = { id: store.nextReviewId++, bus_id: q.bus_id || bus.bus_id, bus_name: bus.bus_name, bus_type: bus.bus_type, rating: Number(q.rating) || 5, comment: q.comment || '', created_at: new Date().toISOString() }; store.reviews.unshift(review); persist(); return ok({ review }); }
       return ok({ reviews: store.reviews });
     }
   }

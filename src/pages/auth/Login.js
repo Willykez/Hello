@@ -61,7 +61,7 @@ function Login() {
             <span className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-lg" style={{ backgroundImage: 'var(--gradient-primary)' }}>
               <Bus className="w-7 h-7" />
             </span>
-            <span className="text-gradient">BusBooking</span>
+            <span className="text-gradient">SafariTiketi</span>
           </Link>
           <p className="text-gray-600 mt-3">Sign in to your account</p>
         </div>

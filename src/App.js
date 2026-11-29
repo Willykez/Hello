@@ -3,7 +3,7 @@ import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
 import Header from './components/Header';
-import Footer from './components/Footer';
+import BottomNav from './components/BottomNav';
 import Home from './pages/Home';
 import SearchResults from './pages/SearchResults';
 import SeatSelection from './pages/SeatSelection';
@@ -51,9 +51,8 @@ function GuestRoute({ children }) {
 function App() {
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="demo-mode-banner"><span className="demo-mode-dot" /> Demo mode · Bookings and account changes are saved locally on this device</div>
       <Header />
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col app-main">
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Layout />}>
@@ -85,7 +84,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+      <BottomNav />
     </div>
   );
 }

@@ -46,7 +46,7 @@ function ForgotPassword() {
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-3 font-bold text-3xl">
             <span className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-lg" style={{ backgroundImage: 'var(--gradient-primary)' }}><Bus className="w-7 h-7" /></span>
-            <span className="text-gradient">BusBooking</span>
+            <span className="text-gradient">SafariTiketi</span>
           </Link>
           <h1 className="text-2xl font-bold text-gray-900 mt-5">Reset your password</h1>
           <p className="text-gray-600 mt-2">This reset flow runs locally in demo mode.</p>

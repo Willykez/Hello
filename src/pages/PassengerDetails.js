@@ -156,7 +156,7 @@ function PassengerDetails() {
   return (
     <div className="flex-1 bg-gray-50">
       {/* Progress Indicator */}
-      <div className="bg-white border-b border-gray-200 sticky top-16 z-40">
+      <div className="bg-white border-b border-gray-200 sticky top-14 z-30">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <Link to={`/seats/${scheduleId}?${searchParams.toString()}`} state={{ selectedSeats, passengers: passengersCount }} className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
@@ -214,7 +214,7 @@ function PassengerDetails() {
                       value={formData.contactPhone}
                       onChange={(e) => updateContact('contactPhone', e.target.value)}
                       className="form-input"
-                      placeholder="+91 98765 43210"
+                      placeholder="+255 712 345 678"
                       required
                     />
                   </div>
@@ -332,17 +332,17 @@ function PassengerDetails() {
                   <input type="checkbox" className="form-checkbox" defaultChecked />
                   <div>
                     <p className="font-medium text-gray-900">Trip Insurance</p>
-                    <p className="text-sm text-gray-600">Covers cancellation, delay, and baggage loss. ₹49 per passenger</p>
+                    <p className="text-sm text-gray-600">Covers cancellation, delay, and baggage loss. TSh 49 per passenger</p>
                   </div>
-                  <span className="ml-auto text-primary font-medium">+₹{49 * passengersCount}</span>
+                  <span className="ml-auto text-primary font-medium">+TSh {49 * passengersCount}</span>
                 </label>
                 <label className="flex items-center gap-3 cursor-pointer p-4 border rounded-lg hover:bg-gray-50 transition-fast">
                   <input type="checkbox" className="form-checkbox" />
                   <div>
                     <p className="font-medium text-gray-900">Priority Boarding</p>
-                    <p className="text-sm text-gray-600">Board the bus 15 minutes early. ₹29 per passenger</p>
+                    <p className="text-sm text-gray-600">Board the bus 15 minutes early. TSh 29 per passenger</p>
                   </div>
-                  <span className="ml-auto text-primary font-medium">+₹{29 * passengersCount}</span>
+                  <span className="ml-auto text-primary font-medium">+TSh {29 * passengersCount}</span>
                 </label>
                 <label className="flex items-center gap-3 cursor-pointer p-4 border rounded-lg hover:bg-gray-50 transition-fast">
                   <input type="checkbox" className="form-checkbox" defaultChecked />
@@ -373,7 +373,7 @@ function PassengerDetails() {
 
           {/* Summary */}
           <div className="lg:col-span-1">
-            <div className="card sticky top-24">
+            <div className="card sticky top-20">
               <div className="card-header">
                 <h2 className="font-semibold">Fare Summary</h2>
               </div>
@@ -403,23 +403,23 @@ function PassengerDetails() {
                 <div className="space-y-3 border-t border-gray-100 pt-4">
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">Base Fare × {passengersCount}</span>
-                    <span className="font-medium">₹{totalPrice.toLocaleString()}</span>
+                    <span className="font-medium">TSh {totalPrice.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">Taxes & Fees (5%)</span>
-                    <span className="font-medium">₹{taxes.toLocaleString()}</span>
+                    <span className="font-medium">TSh {taxes.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between text-sm text-success">
                     <span>Promotional Discount (10%)</span>
-                    <span>-₹{discount.toLocaleString()}</span>
+                    <span>-TSh {discount.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">Insurance (Optional)</span>
-                    <span className="font-medium">₹{49 * passengersCount}</span>
+                    <span className="font-medium">TSh {49 * passengersCount}</span>
                   </div>
                   <div className="border-t border-gray-100 pt-3 flex justify-between text-lg font-bold">
                     <span>Total Payable</span>
-                    <span className="text-primary">₹{finalPrice.toLocaleString()}</span>
+                    <span className="text-primary">TSh {finalPrice.toLocaleString()}</span>
                   </div>
                 </div>
 

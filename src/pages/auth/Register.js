@@ -91,7 +91,7 @@ function Register() {
             <span className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-lg" style={{ backgroundImage: 'var(--gradient-primary)' }}>
               <Bus className="w-7 h-7" />
             </span>
-            <span className="text-gradient">BusBooking</span>
+            <span className="text-gradient">SafariTiketi</span>
           </Link>
           <p className="text-gray-600 mt-3">Create your account</p>
         </div>
@@ -149,7 +149,7 @@ function Register() {
                   value={formData.phone}
                   onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
                   className={`form-input pl-10 ${errors.phone ? 'error' : ''}`}
-                  placeholder="+91 98765 43210"
+                  placeholder="+255 712 345 678"
                   required
                   autoComplete="tel"
                 />

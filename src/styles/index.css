@@ -93,17 +93,42 @@
   .table td { @apply text-gray-700; }
   .table tbody tr:hover { @apply bg-gray-50; }
 
-  /* Seat map */
-  .seat-map { @apply flex flex-col items-center gap-2 mx-auto w-full max-w-sm p-4 rounded-3xl bg-gray-50 border border-gray-100; }
-  .seat-row { @apply flex gap-1.5; }
-  .seat { @apply w-10 h-10 sm:w-11 sm:h-11 rounded-lg border-2 text-xs font-semibold flex items-center justify-center cursor-pointer select-none transition duration-150; }
-  .seat.available { @apply bg-white text-gray-600 border-gray-200 hover:border-primary hover:bg-primary-50 hover:text-primary; }
-  .seat.selected { @apply text-white border-primary shadow-soft; background-image: var(--gradient-primary); }
-  .seat.booked { @apply bg-gray-200 text-gray-400 border-gray-200 cursor-not-allowed; }
-  .seat.ladies { @apply bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100; }
+  /* Seat map (Tanzanian coach) */
+  .bus-body { @apply bg-white border-2 border-gray-200 rounded-[2rem] rounded-t-[3rem] px-4 py-4 shadow-soft; }
+  .seat { @apply relative w-10 h-10 sm:w-11 sm:h-11 flex-none rounded-t-xl rounded-b-md border-2 border-b-[5px] text-xs font-bold flex items-center justify-center cursor-pointer select-none transition duration-150 active:scale-95; }
+  .seat.available { @apply bg-white text-gray-700 border-gray-300 hover:border-primary hover:bg-primary-50 hover:text-primary; }
+  .seat.selected { @apply text-white border-primary-700; background-image: var(--gradient-primary); }
+  .seat.booked { @apply bg-gray-200 text-gray-400 border-gray-200 cursor-not-allowed; background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgba(0,0,0,.05) 4px 8px); }
+  .seat-window { @apply absolute top-1.5 bottom-1.5 w-0.5 rounded-full bg-secondary/60; }
+  .seat-window.l { left: -6px; }
+  .seat-window.r { right: -6px; }
+  .seat-spacer { @apply w-10 h-10 sm:w-11 sm:h-11 flex-none; }
   .seat-legend { @apply flex flex-wrap gap-x-5 gap-y-2 mt-4; }
   .seat-legend-item { @apply flex items-center gap-2 text-sm text-gray-600; }
-  .seat-legend-box { @apply w-5 h-5 rounded-md border-2 inline-block; }
+  .seat-legend-box { @apply w-5 h-5 rounded-t-md rounded-b-sm border-2 inline-block; }
+
+  /* App shell */
+  .app-bar { @apply sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100; padding-top: env(safe-area-inset-top, 0px); }
+  .app-main { padding-bottom: calc(4.5rem + var(--safe-b)); }
+  @media (min-width: 768px) { .app-main { padding-bottom: 0; } }
+  .bottom-nav { @apply fixed bottom-0 inset-x-0 z-50 grid grid-cols-4 bg-white/95 backdrop-blur-md border-t border-gray-200; padding-bottom: var(--safe-b); }
+  .bottom-nav-item { @apply flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold text-gray-500 transition; min-height: 58px; }
+  .bottom-nav-item.active { @apply text-primary; }
+  .bottom-nav-item.active svg { @apply -translate-y-px; stroke-width: 2.4; }
+
+  .home-hero { background-image: var(--gradient-primary), var(--gradient-mesh); }
+  .chip { @apply px-3 py-1.5 rounded-full text-xs font-semibold border border-gray-200 bg-white text-gray-600 transition hover:border-primary; }
+  .chip.active { @apply bg-primary text-white border-primary; }
+
+  /* Ticket */
+  .ticket { @apply bg-white rounded-3xl shadow-lift border border-gray-100 overflow-hidden max-w-xl mx-auto; }
+  .ticket-head { @apply text-white px-5 sm:px-7 pt-5 pb-6; background-image: var(--gradient-primary); }
+  .ticket-body { @apply px-5 sm:px-7 pb-6 pt-1; }
+  .ticket-tear { @apply relative flex items-center -mt-px; background: #fff; height: 20px; }
+  .ticket-tear span { @apply w-5 h-5 rounded-full bg-gray-50 flex-none; box-shadow: inset 0 0 0 1px #f3f4f6; }
+  .ticket-tear span:first-child { margin-left: -10px; }
+  .ticket-tear span:last-child { margin-right: -10px; }
+  .ticket-tear i { @apply flex-1 border-t-2 border-dashed border-gray-200 mx-2; }
 
   /* Misc */
   .loading { @apply flex items-center justify-center min-h-[200px]; }
@@ -127,3 +152,13 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+@media print {
+  @page { margin: 12mm; }
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; }
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+}
+@media print { .ticket-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
