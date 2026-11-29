@@ -34,8 +34,12 @@ jobs:
       - name: Build for GitHub Pages
         run: |
           REPO_NAME="${GITHUB_REPOSITORY#*/}"
-          echo "PUBLIC_URL=/${REPO_NAME}" >> "$GITHUB_ENV"
-          npm run build
+          PUBLIC_URL="/${REPO_NAME}" npm run build
+
+          echo "=== Verify generated asset paths ==="
+          grep -oE '(src|href)="[^"]+"' build/index.html
+          test -f build/index.html
+          test -d build/static/js
       - name: SPA routing fallback
         run: cp build/index.html build/404.html
       - name: Configure Pages
