@@ -52,7 +52,7 @@ function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="flex-1 bg-gray-50">
       {/* Header */}
       <section className="relative text-white overflow-hidden" style={{ backgroundImage: 'var(--gradient-primary)' }}>
         <div className="absolute inset-0 opacity-60" style={{ backgroundImage: 'var(--gradient-mesh)' }} />

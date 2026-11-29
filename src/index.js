@@ -13,11 +13,11 @@ root.render(
       <AuthProvider>
         <App />
         <Toaster
-          position="top-right"
+          position="top-center"
           toastOptions={{
             duration: 4000,
             style: {
-              background: 'rgba(30, 58, 95, 0.95)',
+              background: 'rgba(15, 23, 42, 0.95)',
               color: '#fff',
               border: '1px solid rgba(255,255,255,0.12)',
               borderRadius: '12px',

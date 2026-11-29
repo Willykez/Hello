@@ -51,9 +51,9 @@ function GuestRoute({ children }) {
 function App() {
   return (
     <div className="min-h-screen flex flex-col">
+      <div className="demo-mode-banner"><span className="demo-mode-dot" /> Demo mode · Bookings and account changes are saved locally on this device</div>
       <Header />
-      <div className="demo-mode-banner"><span className="demo-mode-dot" /> Demo mode · All bookings and account changes are saved locally on this device</div>
-      <main className="flex-1">
+      <main className="flex-1 flex flex-col">
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Layout />}>

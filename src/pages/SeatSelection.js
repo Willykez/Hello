@@ -76,7 +76,7 @@ function SeatSelection() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
+      <div className="min-h-[50dvh] flex items-center justify-center">
         <div className="spinner"></div>
       </div>
     );
@@ -84,7 +84,7 @@ function SeatSelection() {
 
   if (error || !schedule) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
+      <div className="min-h-[50dvh] flex items-center justify-center">
         <div className="text-center">
           <AlertCircle className="w-16 h-16 text-error mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Unable to Load Seats</h2>
@@ -109,7 +109,7 @@ function SeatSelection() {
   const sortedRows = Object.keys(rows).sort((a, b) => parseInt(a) - parseInt(b));
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="flex-1 bg-gray-50">
       {/* Header */}
       <section className="bg-white border-b border-gray-200 sticky top-16 z-40">
         <div className="container mx-auto px-4 py-4">

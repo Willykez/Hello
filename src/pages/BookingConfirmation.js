@@ -153,7 +153,7 @@ Safe travels! 🚌
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
+      <div className="min-h-[50dvh] flex items-center justify-center">
         <div className="spinner"></div>
       </div>
     );
@@ -161,7 +161,7 @@ Safe travels! 🚌
 
   if (error || !booking) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
+      <div className="min-h-[50dvh] flex items-center justify-center">
         <div className="text-center">
           <AlertCircle className="w-16 h-16 text-error mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Booking Not Found</h2>
@@ -179,7 +179,7 @@ Safe travels! 🚌
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="flex-1 bg-gray-50">
       {/* Success Header */}
       <section className="relative text-white py-16 overflow-hidden" style={{ backgroundImage: 'var(--gradient-success)' }}>
         <div className="absolute inset-0 opacity-60" style={{ backgroundImage: 'var(--gradient-mesh)' }} />

@@ -54,14 +54,14 @@ function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-white border-b transition-all duration-300 ${
+      className={`sticky top-0 z-50 bg-white border-b transition-all duration-300 ${
         scrolled
-          ? 'border-gray-200 shadow-lg backdrop-blur-md bg-white/85'
+          ? 'border-gray-200 shadow-lg backdrop-blur-md bg-white/90'
           : 'border-gray-100 shadow-sm'
       }`}
     >
       {/* Top Bar */}
-      <div className="hidden md:flex items-center justify-between px-4 py-2 bg-gray-50 border-b border-gray-100 text-sm text-gray-600">
+      <div className="hidden lg:flex items-center justify-between px-4 py-2 bg-gray-50 border-b border-gray-100 text-sm text-gray-600">
         <div className="flex items-center gap-6">
           <span className="flex items-center gap-1">
             <MapPin className="w-4 h-4" />
