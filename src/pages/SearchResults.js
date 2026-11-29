@@ -76,14 +76,12 @@ function SearchResults() {
     if (source && destination && travelDate) {
       fetchSchedules(1);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [source, destination, travelDate]);
 
   useEffect(() => {
     if (source && destination && travelDate) {
       fetchSchedules(pagination.page);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters, pagination.page]);
 
   const handleFilterChange = (key, value) => {

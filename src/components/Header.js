@@ -99,7 +99,7 @@ function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
-            {navLinks.map(({ path, label, icon: Icon, protected }) => (
+            {navLinks.map(({ path, label, icon: Icon, protected: isProtected }) => (
               <Link
                 key={path}
                 to={path}
@@ -107,7 +107,7 @@ function Header() {
                   location.pathname === path || (path !== '/' && location.pathname.startsWith(path))
                     ? 'bg-primary-50 text-primary'
                     : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-                } ${protected && !isAuthenticated ? 'opacity-50 pointer-events-none' : ''}`}
+                } ${isProtected && !isAuthenticated ? 'opacity-50 pointer-events-none' : ''}`}
               >
                 <Icon className="w-4 h-4" />
                 {label}
@@ -194,7 +194,7 @@ function Header() {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-gray-100 bg-white animate-slideDown">
           <div className="px-4 py-4 space-y-2">
-            {navLinks.map(({ path, label, icon: Icon, protected }) => (
+            {navLinks.map(({ path, label, icon: Icon, protected: isProtected }) => (
               <Link
                 key={path}
                 to={path}
@@ -203,7 +203,7 @@ function Header() {
                   location.pathname === path || (path !== '/' && location.pathname.startsWith(path))
                     ? 'bg-primary-50 text-primary'
                     : 'text-gray-600 hover:bg-gray-100'
-                } ${protected && !isAuthenticated ? 'opacity-50' : ''}`}
+                } ${isProtected && !isAuthenticated ? 'opacity-50' : ''}`}
               >
                 <Icon className="w-5 h-5" />
                 {label}

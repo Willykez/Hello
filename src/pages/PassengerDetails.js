@@ -32,13 +32,11 @@ function PassengerDetails() {
       return;
     }
     fetchSchedule();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scheduleId]);
 
 
   useEffect(() => {
     if (selectedSeats.length > 0) initializeForm();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scheduleId, user]);
 
   const fetchSchedule = async () => {
