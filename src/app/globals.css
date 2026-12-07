@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: var(--font-inter), system-ui, sans-serif;
+    --font-mono: var(--font-mono), ui-monospace, monospace;
+    --color-bg: 248 250 252;        /* slate-50 */
+    --color-surface: 255 255 255;   /* white */
+    --color-border: 226 232 240;    /* slate-200 */
+    --color-text: 15 23 42;         /* slate-900 */
+    --color-text-muted: 100 116 139; /* slate-500 */
+    --color-accent: 79 70 229;      /* indigo-600 */
+    --color-accent-bg: 238 242 255; /* indigo-50 */
+  }
+
+  .dark {
+    --color-bg: 15 23 42;           /* slate-900 */
+    --color-surface: 30 41 59;      /* slate-800 */
+    --color-border: 51 65 85;       /* slate-700 */
+    --color-text: 248 250 252;      /* slate-50 */
+    --color-text-muted: 148 163 184; /* slate-400 */
+    --color-accent: 129 140 248;    /* indigo-400 */
+    --color-accent-bg: 49 46 129;   /* indigo-900/40 */
+  }
+
+  * {
+    @apply border-slate-200 dark:border-slate-700;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-50;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Tabular numerals for probabilities */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Focus visible for keyboard navigation - proper CSS implementation */
+  .focus-visible-ring:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px white, 0 0 0 4px rgb(99 102 241);
+  }
+
+  .dark .focus-visible-ring:focus-visible {
+    box-shadow: 0 0 0 2px rgb(15 23 42), 0 0 0 4px rgb(129 140 248);
+  }
+
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-500;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Animation utilities */
+  .animate-in {
+    animation: animateIn 0.2s ease-out forwards;
+  }
+  .animate-out {
+    animation: animateOut 0.15s ease-in forwards;
+  }
+
+  @keyframes animateIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes animateOut {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.3s ease-out forwards;
+  }
+
+  @keyframes scale-in {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.2s ease-out forwards;
+  }
+}
