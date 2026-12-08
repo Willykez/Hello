@@ -237,6 +237,7 @@ export function CalibrationChart({ metrics }: CalibrationChartProps) {
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
+              style={{ pathLength: 1 }}
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
@@ -264,6 +265,7 @@ export function CalibrationChart({ metrics }: CalibrationChartProps) {
                     r={radius + 5}
                     fill={pointColor}
                     opacity={0.18}
+                    style={{ r: radius + 5 }}
                     initial={{ r: radius, opacity: 0 }}
                     animate={{ r: radius + 5, opacity: 0.18 }}
                   />
@@ -275,6 +277,7 @@ export function CalibrationChart({ metrics }: CalibrationChartProps) {
                   fill={pointColor}
                   stroke="white"
                   strokeWidth="2.5"
+                  style={{ r: radius }}
                   initial={{ r: 0 }}
                   animate={{ r: radius }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20, delay: 0.3 }}
