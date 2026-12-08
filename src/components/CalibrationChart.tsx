@@ -237,7 +237,6 @@ export function CalibrationChart({ metrics }: CalibrationChartProps) {
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              style={{ pathLength: 1 }}
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
