@@ -230,16 +230,13 @@ export function CalibrationChart({ metrics }: CalibrationChartProps) {
 
           {/* User Calibration Polyline */}
           {populatedBuckets.length > 1 && (
-            <motion.path
+            <path
               d={`M${polylinePoints.replace(/ /g, ' L')}`}
               fill="none"
               stroke={lineColor}
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
             />
           )}
 
