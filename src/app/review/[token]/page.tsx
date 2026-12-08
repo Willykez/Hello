@@ -7,19 +7,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, CheckCircle2, XCircle, ArrowLeft, Compass, AlertCircle } from 'lucide-react';
 import { useDecisions } from '@/context/DecisionProvider';
 
-export function generateStaticParams() {
-  return [
-    { token: 'tok-edge-85' },
-    { token: 'tok-pricing-80' },
-    { token: 'tok-sync-72' },
-    { token: 'tok-focus-92' },
-    { token: 'tok-vendor-due' },
-    { token: 'tok-tbills-94' },
-    { token: 'tok-design-68' },
-    { token: 'tok-tiktok-55' },
-  ];
-}
-
 export default function TokenizedReviewPage() {
   const params = useParams<{ token: string }>();
   const { getDecisionByToken, updateDecision } = useDecisions();
