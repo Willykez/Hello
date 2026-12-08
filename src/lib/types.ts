@@ -1,43 +1,42 @@
-export type DecisionCategory = 'Career' | 'Finance' | 'Product' | 'Strategy' | 'Personal';
-
-export type DecisionStatus = 'pending' | 'due' | 'reviewed';
-
-export interface DecisionReview {
-  outcomeOccurred: boolean;
-  reflection: string;
-  reviewedAt: string;
+export interface Verse {
+  book: string;
+  chapter: number;
+  verse: number;
+  text: string;
+  theme: string;
 }
 
-export interface Decision {
+export interface ReadingPlan {
   id: string;
   title: string;
-  reasoning: string;
-  predictedOutcome: string;
-  confidence: number; // 50 to 99
-  category: DecisionCategory;
-  reviewDate: string; // YYYY-MM-DD
-  createdAt: string;  // ISO timestamp
-  reviewToken: string;
-  review?: DecisionReview;
+  description: string;
+  durationDays: number;
+  category: 'Anxiety' | 'Strength' | 'Hope' | 'Peace' | 'Wisdom' | 'Faith';
+  verses: Verse[];
 }
 
-export interface CalibrationBucket {
-  label: string;       // e.g., "70–79%"
-  min: number;
-  max: number;
-  count: number;
-  avgConfidence: number; // 50 - 99
-  actualRate: number;    // 0 - 100
+export interface PrayerItem {
+  id: string;
+  title: string;
+  category: 'Family' | 'Health' | 'Personal' | 'Gratitude' | 'Community' | 'Guidance';
+  description: string;
+  isAnswered: boolean;
+  createdAt: string;
+  answeredAt?: string;
+  updates: { id: string; date: string; note: string }[];
 }
 
-export interface CalibrationMetrics {
-  resolvedCount: number;
-  pendingCount: number;
-  dueCount: number;
-  brierScore: number | null;
-  brierRating: 'Sharp' | 'Calibrated' | 'Noisy' | 'Insufficient Data';
-  avgConfidence: number;
-  actualHitRate: number;
-  biasDelta: number; // positive = overconfident, negative = underconfident
-  buckets: CalibrationBucket[];
+export interface JournalEntry {
+  id: string;
+  date: string;
+  title: string;
+  content: string;
+  mood: 'Blessed' | 'Peaceful' | 'Reflective' | 'Seeking' | 'Joyful' | 'Heavy';
+  verseRef?: string;
+}
+
+export interface DailyPrompt {
+  id: string;
+  question: string;
+  category: string;
 }

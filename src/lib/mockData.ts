@@ -1,140 +1,121 @@
-import { Decision } from './types';
+import { ReadingPlan, Verse, DailyPrompt } from '../types';
 
-function addDaysISO(days: number): string {
-  const date = new Date();
-  date.setDate(date.getDate() + days);
-  return date.toISOString().split('T')[0];
-}
+export const DAILY_PROMPTS: DailyPrompt[] = [
+  { id: 'p1', question: 'What are three blessings you are profoundly grateful for this morning?', category: 'Gratitude' },
+  { id: 'p2', question: 'Where did you sense calm or divine guidance in your day yesterday?', category: 'Awareness' },
+  { id: 'p3', question: 'What burden or anxiety are you ready to lay down at the feet of Grace today?', category: 'Surrender' },
+  { id: 'p4', question: 'Who in your life needs an extra dose of kindness, patience, or love today?', category: 'Service' },
+  { id: 'p5', question: 'How is your spirit being called to grow or rest this week?', category: 'Growth' },
+];
 
-function addDaysToISO(baseISO: string, days: number): string {
-  const date = new Date(baseISO + 'T00:00:00');
-  date.setDate(date.getDate() + days);
-  return date.toISOString().split('T')[0];
-}
+export const READING_PLANS: ReadingPlan[] = [
+  {
+    id: 'plan-peace',
+    title: '7 Days of Unshakable Peace',
+    description: 'Find calm amidst life’s storms with comforting verses on God’s protective presence.',
+    durationDays: 7,
+    category: 'Peace',
+    verses: [
+      { book: 'Philippians', chapter: 4, verse: 6, text: 'Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.', theme: 'Peace' },
+      { book: 'John', chapter: 14, verse: 27, text: 'Peace I leave with you; my peace I give you. I do not give to you as the world gives. Do not let your hearts be troubled and do not be afraid.', theme: 'Peace' },
+      { book: 'Psalm', chapter: 4, verse: 8, text: 'In peace I will lie down and sleep, for you alone, Lord, make me dwell in safety.', theme: 'Rest' },
+      { book: 'Isaiah', chapter: 26, verse: 3, text: 'You will keep in perfect peace those whose minds are steadfast, because they trust in you.', theme: 'Trust' },
+      { book: 'Romans', chapter: 15, verse: 13, text: 'May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.', theme: 'Hope' },
+      { book: 'Psalm', chapter: 29, verse: 11, text: 'The Lord gives strength to his people; the Lord blesses his people with peace.', theme: 'Strength' },
+      { book: 'Colossians', chapter: 3, verse: 15, text: 'Let the peace of Christ rule in your hearts, since as members of one body you were called to peace. And be thankful.', theme: 'Harmony' },
+    ]
+  },
+  {
+    id: 'plan-strength',
+    title: 'Renewed Strength & Courage',
+    description: 'When weariness sets in, tap into the boundless well of divine endurance and power.',
+    durationDays: 5,
+    category: 'Strength',
+    verses: [
+      { book: 'Isaiah', chapter: 40, verse: 31, text: 'Those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint.', theme: 'Endurance' },
+      { book: 'Joshua', chapter: 1, verse: 9, text: 'Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.', theme: 'Courage' },
+      { book: 'Psalm', chapter: 46, verse: 1, text: 'God is our refuge and strength, an ever-present help in trouble.', theme: 'Refuge' },
+      { book: 'Philippians', chapter: 4, verse: 13, text: 'I can do all things through Christ who strengthens me.', theme: 'Power' },
+      { book: '2 Corinthians', chapter: 12, verse: 9, text: 'My grace is sufficient for you, for my power is made perfect in weakness.', theme: 'Grace' },
+    ]
+  },
+  {
+    id: 'plan-gratitude',
+    title: 'The Heart of Gratitude',
+    description: 'Shift your perspective and cultivate deep joy through daily thanksgiving.',
+    durationDays: 5,
+    category: 'Faith',
+    verses: [
+      { book: '1 Thessalonians', chapter: 5, verse: 16, text: 'Rejoice always, pray continually, give thanks in all circumstances; for this is God’s will for you in Christ Jesus.', theme: 'Joy' },
+      { book: 'Psalm', chapter: 118, verse: 24, text: 'This is the day the Lord has made; let us rejoice and be glad in it.', theme: 'Present' },
+      { book: 'Psalm', chapter: 107, verse: 1, text: 'Give thanks to the Lord, for he is good; his love endures forever.', theme: 'Love' },
+      { book: 'Colossians', chapter: 3, verse: 17, text: 'And whatever you do, whether in word or deed, do it all in the name of the Lord Jesus, giving thanks to God the Father through him.', theme: 'Action' },
+      { book: 'James', chapter: 1, verse: 17, text: 'Every good and perfect gift is from above, coming down from the Father of the heavenly lights.', theme: 'Gifts' },
+    ]
+  }
+];
 
-function subDaysISO(days: number): string {
-  const date = new Date();
-  date.setDate(date.getDate() - days);
-  return date.toISOString().split('T')[0];
-}
+export const CURATED_VERSES: Verse[] = [
+  { book: 'Proverbs', chapter: 3, verse: 5, text: 'Trust in the Lord with all your heart and lean not on your own understanding.', theme: 'Trust' },
+  { book: 'Psalm', chapter: 23, verse: 1, text: 'The Lord is my shepherd, I lack nothing.', theme: 'Provision' },
+  { book: 'Romans', chapter: 8, verse: 28, text: 'And we know that in all things God works for the good of those who love him, who have been called according to his purpose.', theme: 'Hope' },
+  { book: 'Matthew', chapter: 11, verse: 28, text: 'Come to me, all you who are weary and burdened, and I will give you rest.', theme: 'Rest' },
+  { book: 'Lamentations', chapter: 3, verse: 23, text: 'His mercies are new every morning; great is your faithfulness.', theme: 'Mercy' },
+  { book: 'Psalm', chapter: 37, verse: 4, text: 'Take delight in the Lord, and he will give you the desires of your heart.', theme: 'Joy' },
+  { book: 'Galatians', chapter: 5, verse: 22, text: 'But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness...', theme: 'Spirit' },
+  { book: 'Psalm', chapter: 119, verse: 105, text: 'Your word is a lamp for my feet, a light on my path.', theme: 'Guidance' },
+];
 
-function subDaysToISO(baseISO: string, days: number): string {
-  const date = new Date(baseISO + 'T00:00:00');
-  date.setDate(date.getDate() - days);
-  return date.toISOString().split('T')[0];
-}
+export const INITIAL_PRAYERS = [
+  {
+    id: 'pr-1',
+    title: 'Peace of mind for upcoming career transition',
+    category: 'Personal' as const,
+    description: 'Praying for clarity, open doors, and trust in God’s timing regarding the new job offer.',
+    isAnswered: false,
+    createdAt: new Date(Date.now() - 86400000 * 3).toISOString().split('T')[0],
+    updates: [
+      { id: 'u1', date: new Date(Date.now() - 86400000 * 2).toISOString().split('T')[0], note: 'Had a wonderful encouraging conversation with a mentor.' }
+    ]
+  },
+  {
+    id: 'pr-2',
+    title: 'Grandmother’s health and speedy recovery',
+    category: 'Health' as const,
+    description: 'Lifting up Grandma Sarah for complete healing, strength, and comfort for the family.',
+    isAnswered: false,
+    createdAt: new Date(Date.now() - 86400000 * 6).toISOString().split('T')[0],
+    updates: [
+      { id: 'u2', date: new Date(Date.now() - 86400000 * 1).toISOString().split('T')[0], note: 'Surgery went smoothly! Praise God.' }
+    ]
+  },
+  {
+    id: 'pr-3',
+    title: 'Gratitude for safe travels and family reunion',
+    category: 'Gratitude' as const,
+    description: 'Thanking God for protecting everyone on the road and allowing us to gather in harmony.',
+    isAnswered: true,
+    createdAt: new Date(Date.now() - 86400000 * 12).toISOString().split('T')[0],
+    answeredAt: new Date(Date.now() - 86400000 * 4).toISOString().split('T')[0],
+    updates: []
+  }
+];
 
-// Use a fixed "today" for consistent mock data
-const TODAY = new Date('2026-11-20T12:00:00Z');
-const TODAY_ISO = TODAY.toISOString().split('T')[0];
-
-export const INITIAL_DECISIONS: Decision[] = [
+export const INITIAL_JOURNAL = [
   {
-    id: 'dec-1',
-    title: 'Migrate API infrastructure to serverless edge workers',
-    reasoning: 'Cold starts are negligible for our payload size and monthly infra spend should drop by >40%.',
-    predictedOutcome: 'P95 latency stays under 120ms and monthly bill drops by at least 35% within 60 days.',
-    confidence: 85,
-    category: 'Product',
-    reviewDate: addDaysToISO(subDaysISO(96), 60), // Created ~96 days ago, due ~36 days ago (reviewed)
-    createdAt: subDaysISO(96) + 'T10:20:00Z',
-    reviewToken: 'tok-edge-85',
-    review: {
-      outcomeOccurred: true,
-      reflection: 'Bill dropped 48% and P95 settled at 84ms. Database connection pooling took an extra 2 days.',
-      reviewedAt: subDaysISO(35) + 'T08:00:00Z',
-    },
+    id: 'j-1',
+    date: new Date().toISOString().split('T')[0],
+    title: 'Finding stillness in the morning light',
+    content: 'Sat on the porch with a warm cup of tea as the sun rose. Read Psalm 46:10 "Be still, and know that I am God." Felt an overwhelming sense of calm wash over my racing thoughts. There is so much grace available if we only pause to receive it.',
+    mood: 'Peaceful' as const,
+    verseRef: 'Psalm 46:10'
   },
   {
-    id: 'dec-2',
-    title: 'Launch annual-only pricing tier during Q3 promo',
-    reasoning: 'Power users repeatedly asked for upfront billing discounts in onboarding surveys.',
-    predictedOutcome: 'At least 25% of new September signups choose the annual plan.',
-    confidence: 80,
-    category: 'Finance',
-    reviewDate: addDaysToISO(subDaysISO(80), 30), // Created ~80 days ago, due ~50 days ago (reviewed)
-    createdAt: subDaysISO(80) + 'T14:05:00Z',
-    reviewToken: 'tok-pricing-80',
-    review: {
-      outcomeOccurred: false,
-      reflection: 'Only 11% converted to annual. New users wanted a 30-day monthly trial before committing upfront.',
-      reviewedAt: subDaysISO(49) + 'T19:12:00Z',
-    },
-  },
-  {
-    id: 'dec-3',
-    title: 'Hire contractor for mobile offline sync instead of building in-house',
-    reasoning: 'Specialist has shipped SQLite sync engines twice before; saves us 6 weeks of core sprint time.',
-    predictedOutcome: 'Production-ready offline sync ships on schedule without delaying v2.4.',
-    confidence: 72,
-    category: 'Strategy',
-    reviewDate: addDaysToISO(subDaysISO(60), 45), // Created ~60 days ago, due ~15 days ago (reviewed)
-    createdAt: subDaysISO(60) + 'T09:00:00Z',
-    reviewToken: 'tok-sync-72',
-    review: {
-      outcomeOccurred: true,
-      reflection: 'Delivered 3 days early. Writing a strict conflict-resolution spec before kickoff was decisive.',
-      reviewedAt: subDaysISO(14) + 'T11:30:00Z',
-    },
-  },
-  {
-    id: 'dec-4',
-    title: 'Turn down advisory role to focus on core product launch',
-    reasoning: 'Context switching costs 6–8 hours/week right before our critical Q4 release.',
-    predictedOutcome: 'Core v3 release ships before November 25 with zero missed milestones.',
-    confidence: 92,
-    category: 'Career',
-    reviewDate: addDaysToISO(subDaysISO(47), 35), // Created ~47 days ago, due ~12 days ago (reviewed)
-    createdAt: subDaysISO(47) + 'T16:45:00Z',
-    reviewToken: 'tok-focus-92',
-    review: {
-      outcomeOccurred: true,
-      reflection: 'Shipped Nov 22. Protecting uninterrupted mornings made the difference.',
-      reviewedAt: subDaysISO(11) + 'T09:15:00Z',
-    },
-  },
-  {
-    id: 'dec-5',
-    title: 'Switch primary vendor for logistics fulfillment',
-    reasoning: 'New vendor guarantees 24-hour dispatch SLA and integrates natively via webhooks.',
-    predictedOutcome: 'Customer delivery complaints fall by 50% over the first 30 days.',
-    confidence: 78,
-    category: 'Strategy',
-    reviewDate: addDaysISO(8), // Due in 8 days (pending)
-    createdAt: subDaysISO(22) + 'T11:10:00Z',
-    reviewToken: 'tok-vendor-due',
-  },
-  {
-    id: 'dec-6',
-    title: 'Allocate 20% of treasury reserve into short-term T-bills',
-    reasoning: 'Yield spread beats business checking by 380 bps with zero lockup friction.',
-    predictedOutcome: 'Generates >$1,800 net yield over 90 days with zero liquidity bottlenecks.',
-    confidence: 94,
-    category: 'Finance',
-    reviewDate: addDaysISO(86), // Due in 86 days (pending)
-    createdAt: subDaysISO(3) + 'T08:40:00Z',
-    reviewToken: 'tok-tbills-94',
-  },
-  {
-    id: 'dec-7',
-    title: 'Adopt new design system for customer-facing surfaces',
-    reasoning: 'Current component library has 40% unused code; new system cuts bundle by 30KB.',
-    predictedOutcome: 'Design-to-dev handoff time drops by 50% and zero regression bugs in Q1.',
-    confidence: 68,
-    category: 'Product',
-    reviewDate: addDaysISO(-2), // Overdue by 2 days (due)
-    createdAt: subDaysISO(40) + 'T13:30:00Z',
-    reviewToken: 'tok-design-68',
-  },
-  {
-    id: 'dec-8',
-    title: 'Run paid acquisition experiment on TikTok for 30 days',
-    reasoning: 'Competitor CAC is 40% lower on TikTok; creative format fits our demo perfectly.',
-    predictedOutcome: 'CAC under $45 with >2% conversion rate after 30-day test spend.',
-    confidence: 55,
-    category: 'Finance',
-    reviewDate: addDaysISO(-5), // Overdue by 5 days (due)
-    createdAt: subDaysISO(35) + 'T09:15:00Z',
-    reviewToken: 'tok-tiktok-55',
-  },
+    id: 'j-2',
+    date: new Date(Date.now() - 86400000).toISOString().split('T')[0],
+    title: 'Trusting the unspoken prayers',
+    content: 'Sometimes prayer doesn’t sound like words; it’s just sitting in silence knowing the Creator reads our heart. Surrendered the timeline of my project today.',
+    mood: 'Reflective' as const,
+    verseRef: 'Romans 8:26'
+  }
 ];
