@@ -24,7 +24,7 @@ export function TokenizedReviewClient({ initialDecision, token }: TokenizedRevie
   // Wait for client-side hydration and get decision
   useEffect(() => {
     const d = getDecisionByToken(token);
-    setDecision(d);
+    setDecision(d ?? null);
     if (d?.review) {
       setOutcomeOccurred(d.review.outcomeOccurred);
       setReflection(d.review.reflection);
