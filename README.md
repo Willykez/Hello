@@ -1,33 +1,16 @@
-# Decision and Calibration Journal (Calibrate)
+# Sanctuary — Soul Care & Daily Devotional
 
-A web application designed to help individuals and teams track predictions, measure calibration (how well confidence matches accuracy), and improve judgment over time.
+Sanctuary is a calm, peaceful web application designed for spiritual reflection, scripture reading, prayer tracking, and soul journaling.
 
 ## Features
-
-- **Decision Journaling**: Record decisions with confidence scores, time horizons, and categories.
-- **Calibration Curves & Brier Scores**: Visualize calibration accuracy against the ideal 45-degree line.
-- **Review & Grading**: Grade past decisions and analyze bias (overconfidence vs. underconfidence).
-- **Search & Filtering**: Quickly find decisions by category, status, or keyword.
-- **Dark Mode & Keyboard Shortcuts**: Streamlined UI with full keyboard navigation support.
+- **Verse of the Moment**: Curated daily verses with sharing capability.
+- **Meditation & Box Breathing**: Guided 4-second box breathing timer.
+- **Scripture Reading Plans**: Multi-day devotionals with roadmap progress.
+- **Prayer Request Tracker**: Record requests, log updates/answers, and filter by category or search.
+- **Soul Journal**: Log spiritual thoughts, mood, and verse takeaways.
+- **Ambient Solfeggio Tone**: Web Audio API ambient relaxation tone toggle.
 
 ## Tech Stack
-
-- **Framework**: Next.js 14 (App Router)
-- **Styling**: Tailwind CSS, Lucide Icons, Framer Motion
-- **Language**: TypeScript
-
-## Getting Started
-
-First, install dependencies:
-
-```bash
-npm install
-```
-
-Then, run the development server:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Next.js (App Router)
+- React & Tailwind CSS
+- Lucide Icons

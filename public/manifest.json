@@ -1,21 +1,16 @@
 {
-  "name": "Calibrate — Decision & Calibration Journal",
-  "short_name": "Calibrate",
-  "description": "Track predictions, measure calibration, and improve judgment over time.",
+  "name": "Sanctuary — Soul Care & Daily Devotional",
+  "short_name": "Sanctuary",
+  "description": "Your daily refuge for scripture, prayer, and reflection.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0ea5e9",
-  "orientation": "portrait-primary",
+  "background_color": "#fbf9f5",
+  "theme_color": "#b45309",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
     }
-  ],
-  "categories": ["productivity", "utilities"],
-  "lang": "en",
-  "dir": "ltr"
+  ]
 }
