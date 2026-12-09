@@ -56,7 +56,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
 
   const [theme, setThemeState] = useState<'light' | 'dark' | 'serene'>(() => {
     if (typeof window === 'undefined') return 'serene';
-    return (localStorage.getItem('sanctuary_theme') as any) || 'serene';
+    return (localStorage.getItem('sanctuary_theme') as 'light' | 'dark' | 'serene') || 'serene';
   });
 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
