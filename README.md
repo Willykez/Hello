@@ -14,3 +14,10 @@ Sanctuary is a calm, peaceful web application designed for spiritual reflection,
 - Next.js (App Router)
 - React & Tailwind CSS
 - Lucide Icons
+
+## Testing
+Currently, the application relies on Next.js build verification and linting:
+```bash
+npm run build
+npm run lint
+```

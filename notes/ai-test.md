@@ -1,0 +1,3 @@
+- Sanctuary is a calm, spiritual web application built with Next.js App Router, React, and Tailwind CSS.
+- It features daily devotionals, guided box-breathing meditation with ambient Solfeggio tones, scripture reading plans, prayer tracking, and a soul journal.
+- All core views and state management are designed for seamless local reflection and peace.
