@@ -37,29 +37,23 @@ export function DailyInspiration() {
   // Box Breathing cycle: Inhale (4s) -> Hold (4s) -> Exhale (4s) -> Hold (4s)
   useEffect(() => {
     if (!isMeditating) return;
+    let phase: 'Inhale' | 'Hold' | 'Exhale' | 'Hold' = breathPhase;
+    let count = breathCount;
+
     const timer = setInterval(() => {
-      setBreathCount((prev) => {
-        if (prev > 1) return prev - 1;
-        // switch phase
-        if (breathPhase === 'Inhale') {
-          setBreathPhase('Hold');
-          return 4;
-        } else if (breathPhase === 'Hold' && breathCount === 1) {
-          // If we were holding after inhale, go to exhale. If after exhale, go to inhale.
-          // Let's simplify state machine
-          setBreathPhase((current) => current === 'Hold' ? 'Exhale' : 'Hold');
-          return 4;
-        } else if (breathPhase === 'Exhale') {
-          setBreathPhase('Hold');
-          return 4;
-        } else {
-          setBreathPhase('Inhale');
-          return 4;
-        }
-      });
+      if (count > 1) {
+        setBreathCount(count - 1);
+        count -= 1;
+      } else {
+        const next = phase === 'Inhale' ? 'Hold' : phase === 'Hold' ? 'Exhale' : phase === 'Exhale' ? 'Hold' : 'Inhale';
+        setBreathPhase(next);
+        phase = next;
+        setBreathCount(4);
+        count = 4;
+      }
     }, 1000);
     return () => clearInterval(timer);
-  }, [isMeditating, breathPhase]);
+  }, [isMeditating, breathPhase, breathCount]);
 
   const handleSaveReflection = (e: React.FormEvent) => {
     e.preventDefault();

@@ -34,13 +34,23 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   const [prayers, setPrayers] = useState<PrayerItem[]>(() => {
     if (typeof window === 'undefined') return INITIAL_PRAYERS;
     const saved = localStorage.getItem('sanctuary_prayers');
-    return saved ? JSON.parse(saved) : INITIAL_PRAYERS;
+    if (!saved) return INITIAL_PRAYERS;
+    try {
+      return JSON.parse(saved);
+    } catch {
+      return INITIAL_PRAYERS;
+    }
   });
 
   const [journal, setJournal] = useState<JournalEntry[]>(() => {
     if (typeof window === 'undefined') return INITIAL_JOURNAL;
     const saved = localStorage.getItem('sanctuary_journal');
-    return saved ? JSON.parse(saved) : INITIAL_JOURNAL;
+    if (!saved) return INITIAL_JOURNAL;
+    try {
+      return JSON.parse(saved);
+    } catch {
+      return INITIAL_JOURNAL;
+    }
   });
 
   const [activePlanId, setActivePlanId] = useState<string | null>(() => {
@@ -51,7 +61,12 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   const [planProgress, setPlanProgress] = useState<{ [key: string]: number }>(() => {
     if (typeof window === 'undefined') return { 'plan-peace': 0 };
     const saved = localStorage.getItem('sanctuary_plan_progress');
-    return saved ? JSON.parse(saved) : { 'plan-peace': 0 };
+    if (!saved) return { 'plan-peace': 0 };
+    try {
+      return JSON.parse(saved);
+    } catch {
+      return { 'plan-peace': 0 };
+    }
   });
 
   const [theme, setThemeState] = useState<'light' | 'dark' | 'serene'>(() => {

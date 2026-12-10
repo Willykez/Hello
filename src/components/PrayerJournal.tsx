@@ -135,7 +135,7 @@ export function PrayerJournal() {
                 <label className="text-xs font-medium text-stone-600 dark:text-stone-400">Category</label>
                 <select
                   value={category}
-                  onChange={(e) => setCategory(e.target.value as any)}
+                  onChange={(e) => setCategory(e.target.value as PrayerItem['category'])}
                   className="w-full rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/50 p-2.5 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                 >
                   <option value="Personal">Personal</option>

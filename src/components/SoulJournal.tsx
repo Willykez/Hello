@@ -86,7 +86,7 @@ export function SoulJournal() {
                 <label className="text-xs font-medium text-stone-600 dark:text-stone-400">Soul Mood / State</label>
                 <select
                   value={mood}
-                  onChange={(e) => setMood(e.target.value as any)}
+                  onChange={(e) => setMood(e.target.value as JournalEntry['mood'])}
                   className="w-full rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/50 p-2.5 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                 >
                   {moods.map(m => (
