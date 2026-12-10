@@ -165,7 +165,7 @@ export function ScriptureReader() {
           <div className="rounded-2xl bg-stone-50 dark:bg-stone-800/50 p-5 border border-stone-200/60 dark:border-stone-800 space-y-3">
             <h4 className="font-serif text-sm font-semibold text-stone-900 dark:text-stone-100">Plan Roadmap</h4>
             <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
-              {previewPlan.verses.map((v: Verse, idx) => {
+              {previewPlan.verses.map((v: Verse, idx: number) => {
                 const isDone = isCurrentActive && idx < currentDayIndex;
                 const isCurrent = isCurrentActive && idx === currentDayIndex;
                 return (
