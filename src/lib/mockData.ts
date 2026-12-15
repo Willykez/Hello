@@ -1,4 +1,4 @@
-import { ReadingPlan, Verse, DailyPrompt } from '../types';
+import { ReadingPlan, Verse, DailyPrompt } from './types';
 
 export const DAILY_PROMPTS: DailyPrompt[] = [
   { id: 'p1', question: 'What are three blessings you are profoundly grateful for this morning?', category: 'Gratitude' },
